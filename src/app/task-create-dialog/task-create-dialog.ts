@@ -1,9 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { TaskService } from '../services/task.service';
-import { TASK_CONFIG } from '../app.config';
 import { Task } from '../../types';
 import { FormsModule } from '@angular/forms';
 import { DialogRef } from '@angular/cdk/dialog';
+import { TASK_CONFIG } from '../config/task-config.token';
 
 @Component({
   imports: [FormsModule],

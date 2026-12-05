@@ -12,13 +12,13 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 })
 export class BoardPage {
   private readonly boardService = inject(BoardService);
-  private readonly boards = this.boardService.boards;
-  readonly boardId = input.required<string>();
+  public readonly boardId = input.required<string>();
+  public readonly column = input<string>();
 
   protected board = computed(() => {
-    return this.boards().find((board) => board.id === this.boardId());
+    return this.boardService.getBoard(this.boardId());
   });
   protected columns = computed(() => {
-    return this.boards().find((board) => board.id === this.boardId())?.columns ?? [];
+    return this.board()?.columns ?? [];
   });
 }

@@ -1,7 +1,7 @@
 import { inject, Service, signal } from '@angular/core';
 import { Column, Task } from '../../types';
-import { TASK_CONFIG } from '../app.config';
 import { SEED_TASKS } from '../data/seed';
+import { TASK_CONFIG } from '../config/task-config.token';
 
 @Service()
 export class TaskService {

@@ -13,4 +13,8 @@ export class BoardService {
   setActiveBoardName(boardName: Board['name']) {
     this._activeBoardName.set(boardName);
   }
+
+  getBoard(boardId: Board['id']) {
+    return this._boards().find((board) => board.id === boardId);
+  }
 }

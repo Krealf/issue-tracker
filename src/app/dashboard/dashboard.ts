@@ -13,18 +13,11 @@ import { ActivatedRoute, Router } from '@angular/router';
 export class Dashboard {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
-  private readonly taskService = inject(TaskService);
-  public readonly column = input<string>();
   public readonly columns = input<Column[]>([]);
+  public readonly tasks = input<Task[]>([]);
 
   getVisibleColumnTasks(columnId: Column['id']): Task[] {
-    const tasks = this.taskService.getColumnTasks(columnId);
-
-    if (this.column()) {
-      return tasks.filter((task) => task.columnId === this.column());
-    }
-
-    return tasks;
+    return this.tasks().filter((task) => task.columnId === columnId);
   }
 
   onOpenTask(id: Task['id']): void {

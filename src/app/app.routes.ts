@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
 import { BoardPage } from './board-page/board-page';
-import { boardGuard } from './guards/board/board-guard';
 import { TaskDetailsPage } from './task-details-page/task-details-page';
 import { TaskCreatePage } from './task-create-page/task-create-page';
 import { taskGuard } from './guards/task/task-guard';
@@ -17,7 +16,6 @@ export const routes: Routes = [
   {
     path: 'boards/:boardId',
     component: BoardPage,
-    canActivate: [boardGuard],
     children: [
       {
         path: 'tasks/new',
@@ -28,9 +26,9 @@ export const routes: Routes = [
         component: TaskDetailsPage,
         canActivate: [taskGuard],
       },
-    //   {
-    //     path: 'edit',
-    //   },
+      //   {
+      //     path: 'edit',
+      //   },
     ],
   },
   {

@@ -1,35 +1,62 @@
 <div class="board-page">
-  @if (board(); as board) {
+  @if (boardResource.isLoading()) {
+    <section class="board-loading" aria-busy="true" aria-label="Loading board">
+      <div class="board-loading__header" aria-hidden="true">
+        <span class="skeleton skeleton--title"></span>
+      </div>
+
+      <div class="board-loading__columns" aria-hidden="true">
+        @for (placeholder of [1, 2, 3]; track placeholder) {
+          <div class="board-loading__column">
+            <span class="skeleton skeleton--heading"></span>
+            <span class="skeleton skeleton--card"></span>
+            <span class="skeleton skeleton--card"></span>
+          </div>
+        }
+      </div>
+    </section>
+  } @else if (boardResource.error(); as error) {
+    <section class="board-message" role="alert">
+      @if ('status' in error && error.status === 404) {
+        <h1>Board not found</h1>
+        <p>This board doesn't exist or was deleted. Pick another one in the sidebar.</p>
+      } @else {
+        <h1>Couldn't load the board</h1>
+        <button type="button" (click)="boardResource.reload()">Try again</button>
+      }
+    </section>
+  } @else if (boardResource.hasValue()) {
+    @let board = boardResource.value();
+
     <app-header [boardName]="board.name" />
 
     <div class="board-page__content">
-      <nav class="column-filter" aria-label="Filter tasks by column">
-        <a class="column-filter__link"
-           [routerLink]="[]"
-           [queryParams]="{ column: null }"
-           queryParamsHandling="merge"
-           routerLinkActive="column-filter__link--active"
-           [routerLinkActiveOptions]="{ exact: true }">All</a>
-
-        @for (column of columns(); track column.id) {
-          <a class="column-filter__link"
-             [routerLink]="[]"
-             [queryParams]="{ column: column.id }"
-             queryParamsHandling="merge"
-             routerLinkActive="column-filter__link--active"
-             [routerLinkActiveOptions]="{ exact: true }">{{ column.name }}</a>
-        }
-      </nav>
-
-      <app-dashboard [columns]="columns()" [column]="column()" />
+      @if (tasksResource.isLoading()) {
+        <section
+          class="board-loading__columns"
+          aria-busy="true"
+          aria-label="Loading tasks"
+        >
+          @for (column of board.columns; track column.id) {
+            <div class="board-loading__column">
+              <h2 class="board-loading__column-title">{{ column.name }}</h2>
+              <span class="skeleton skeleton--card" aria-hidden="true"></span>
+              <span class="skeleton skeleton--card" aria-hidden="true"></span>
+            </div>
+          }
+        </section>
+      } @else if (tasksResource.error()) {
+        <section class="board-message" role="alert">
+          <h2>Couldn't load tasks</h2>
+          <button type="button" (click)="tasksResource.reload()">Try again</button>
+        </section>
+      } @else if (tasksResource.hasValue()) {
+        <app-dashboard
+          [columns]="board.columns"
+          [tasks]="tasksResource.value()"
+        />
+      }
     </div>
-  } @else {
-    <section class="board-page__not-found" aria-labelledby="board-not-found-title">
-      <h1 class="board-page__not-found-title" id="board-not-found-title">Board not found</h1>
-      <p class="board-page__not-found-text">
-        This board doesn't exist or was deleted. Pick another one in the sidebar.
-      </p>
-    </section>
   }
 </div>
 

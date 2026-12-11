@@ -1,12 +1,14 @@
 import { inject, Service, signal } from '@angular/core';
-import { Column, Task } from '../../types';
-import { SEED_TASKS } from '../data/seed';
+import { Board, Column, Task } from '../../types';
 import { TASK_CONFIG } from '../config/task-config.token';
+import { HttpClient } from '@angular/common/http';
 
 @Service()
 export class TaskService {
+  private readonly http = inject(HttpClient);
+  private readonly url = 'http://localhost:3000/tasks';
   private readonly config = inject(TASK_CONFIG);
-  private readonly _tasks = signal<Task[]>(SEED_TASKS);
+  private readonly _tasks = signal<Task[]>([]);
   public readonly tasks = this._tasks.asReadonly();
 
   public create(newTask: Task): void {
@@ -41,5 +43,9 @@ export class TaskService {
 
   public getTask(taskId: Task['id']) {
     return this._tasks().find((task) => task.id === taskId);
+  }
+
+  getTasksByBoardId(boardId: Board['id']) {
+    return this.http.get<Task[]>(`${this.url}/?boardId=${boardId}`);
   }
 }

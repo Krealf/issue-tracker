@@ -1,10 +1,15 @@
-import { Service, signal } from '@angular/core';
+import { DestroyRef, inject, Service, signal } from '@angular/core';
 import { Board } from '../../types';
-import { SEED_BOARDS } from '../data/seed';
+import { HttpClient } from '@angular/common/http';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Service()
 export class BoardService {
-  private readonly _boards = signal<Board[]>(SEED_BOARDS);
+  private readonly url = 'http://localhost:3000/boards';
+  private readonly http = inject(HttpClient);
+  private readonly destroyRef = inject(DestroyRef);
+
+  private readonly _boards = signal<Board[]>([]);
   public readonly boards = this._boards.asReadonly();
 
   private readonly _activeBoardName = signal<Board['name']>('Platform Launch');
@@ -14,7 +19,14 @@ export class BoardService {
     this._activeBoardName.set(boardName);
   }
 
-  getBoard(boardId: Board['id']) {
-    return this._boards().find((board) => board.id === boardId);
+  getBoardById(boardId: Board['id']) {
+    return this.http.get<Board>(`${this.url}/${boardId}`);
+  }
+
+  loadBoards(): void {
+    this.http
+      .get<Board[]>(this.url)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((boards) => this._boards.set(boards));
   }
 }

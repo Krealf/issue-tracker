@@ -2,23 +2,29 @@ import { Component, computed, inject, input } from '@angular/core';
 import { Header } from '../header/header';
 import { BoardService } from '../services/board.service';
 import { Dashboard } from '../dashboard/dashboard';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { RouterOutlet } from '@angular/router';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { TaskService } from '../services/task.service';
 
 @Component({
-  imports: [Header, Dashboard, RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [Header, Dashboard, RouterOutlet],
   selector: 'app-board-page',
   styleUrl: './board-page.scss',
   templateUrl: './board-page.html',
 })
 export class BoardPage {
   private readonly boardService = inject(BoardService);
-  public readonly boardId = input.required<string>();
-  public readonly column = input<string>();
+  private readonly taskService = inject(TaskService);
 
-  protected board = computed(() => {
-    return this.boardService.getBoard(this.boardId());
+  public readonly boardId = input.required<string>();
+
+  boardResource = rxResource({
+    params: () => ({ boardId: this.boardId() }),
+    stream: ({ params }) => this.boardService.getBoardById(params.boardId),
   });
-  protected columns = computed(() => {
-    return this.board()?.columns ?? [];
+
+  tasksResource = rxResource({
+    params: () => ({ boardId: this.boardId() }),
+    stream: ({ params }) => this.taskService.getTasksByBoardId(params.boardId),
   });
 }

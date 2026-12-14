@@ -3,6 +3,7 @@ import { BoardService } from '../services/board.service';
 import { ToggleSwitch } from '../toggle-switch/toggle-switch';
 import { NgOptimizedImage } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { rxResource } from '@angular/core/rxjs-interop';
 
 @Component({
   imports: [ToggleSwitch, NgOptimizedImage, RouterLink, RouterLinkActive],
@@ -12,6 +13,10 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 })
 export class Sidebar {
   protected readonly boardService = inject(BoardService);
-  protected readonly boards = this.boardService.boards;
+
+  boardsResource = rxResource({
+    stream: () => this.boardService.getBoards(),
+  });
+
   public isDarkMode = model(false);
 }

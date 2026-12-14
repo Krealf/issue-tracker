@@ -92,4 +92,45 @@ a {
   border: 0;
 }
 
+.actions-menu {
+  display: flex;
+  flex-direction: column;
+  gap: rem(16);
+
+  box-sizing: border-box;
+  width: rem(192);
+  padding: rem(16);
+
+  background: var(--color-menu);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-menu);
+
+  &__item {
+    width: 100%;
+    padding: 0;
+
+    color: var(--color-muted);
+    background: transparent;
+    border: 0;
+
+    font: inherit;
+    font-size: rem(13);
+    font-weight: 500;
+    line-height: rem(23);
+    text-align: left;
+
+    @include hover {
+      color: var(--color-primary);
+    }
+
+    &--delete {
+      color: var(--color-destructive);
+
+      @include hover {
+        color: var(--color-destructive);
+        text-decoration: underline;
+      }
+    }
+  }
+}
 

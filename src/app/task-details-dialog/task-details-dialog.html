@@ -8,14 +8,57 @@
       class="task-details__menu"
       type="button"
       aria-label="Task options"
-      title="Task options are not implemented yet"
+      [cdkMenuTriggerFor]="taskMenu"
+      [cdkMenuPosition]="[
+      {
+        originX: 'center',
+        originY: 'bottom',
+        overlayX: 'center',
+        overlayY: 'top',
+        offsetY: 10
+      },
+      {
+        originX: 'end',
+        originY: 'bottom',
+        overlayX: 'end',
+        overlayY: 'top',
+        offsetY: 10
+      }
+    ]"
     >
-      <svg width="5" height="20" viewBox="0 0 5 20" aria-hidden="true">
+      <svg
+        width="5"
+        height="20"
+        viewBox="0 0 5 20"
+        aria-hidden="true"
+      >
         <circle cx="2.5" cy="2.5" r="2" fill="currentColor" />
         <circle cx="2.5" cy="10" r="2" fill="currentColor" />
         <circle cx="2.5" cy="17.5" r="2" fill="currentColor" />
       </svg>
     </button>
+
+    <ng-template #taskMenu>
+      <div class="actions-menu" cdkMenu>
+        <button
+          class="actions-menu__item"
+          type="button"
+          cdkMenuItem
+          (cdkMenuItemTriggered)="editRequested.emit()"
+        >
+          Edit Task
+        </button>
+
+        <button
+          class="actions-menu__item actions-menu__item--delete"
+          type="button"
+          cdkMenuItem
+          (cdkMenuItemTriggered)="deleteRequested.emit()"
+        >
+          Delete Task
+        </button>
+      </div>
+    </ng-template>
   </header>
 
   <p class="task-details__description">{{ description() }}</p>

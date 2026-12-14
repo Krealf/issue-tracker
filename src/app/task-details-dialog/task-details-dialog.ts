@@ -1,8 +1,9 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, output } from '@angular/core';
 import { TaskService } from '../services/task.service';
 import { Subtask } from '../../types';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { rxResource } from '@angular/core/rxjs-interop';
+import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
 
 export interface TaskDetailsData {
   taskId: string;
@@ -12,8 +13,12 @@ export interface TaskDetailsData {
   selector: 'app-task-details-dialog',
   styleUrl: './task-details-dialog.scss',
   templateUrl: './task-details-dialog.html',
+  imports: [CdkMenu, CdkMenuItem, CdkMenuTrigger],
 })
 export class TaskDetailsDialog {
+  readonly editRequested = output<void>();
+  readonly deleteRequested = output<void>();
+
   private readonly taskService = inject(TaskService);
   private readonly dialogRef = inject(DialogRef);
   private readonly taskId = inject<TaskDetailsData>(DIALOG_DATA).taskId;

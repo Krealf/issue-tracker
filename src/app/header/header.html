@@ -2,40 +2,54 @@
   <h1 class="header__title">{{ boardName() }}</h1>
 
   <div class="header__actions">
-    <a class="header__add-task" routerLink="tasks/new">+ Add New Task</a>
+    <a class="header__add-task" routerLink="tasks/new">
+      + Add New Task
+    </a>
 
-    <div class="header__menu-wrapper">
-      <button
-        class="header__menu"
-        type="button"
-        aria-label="Board options"
-        aria-haspopup="true"
-      >
-<!--        [attr.aria-expanded]="menuOpen()"-->
-<!--        (click)="toggleMenu()"-->
-<!--      >-->
-        <svg width="5" height="20" aria-hidden="true">
-          <g fill="currentColor" fill-rule="evenodd">
-            <circle cx="2.308" cy="2.308" r="2.308" />
-            <circle cx="2.308" cy="10" r="2.308" />
-            <circle cx="2.308" cy="17.692" r="2.308" />
-          </g>
-        </svg>
-      </button>
+    <button
+      class="header__menu"
+      type="button"
+      aria-label="Board options"
+      [cdkMenuTriggerFor]="boardMenu"
+      [cdkMenuPosition]="[
+        {
+          originX: 'end',
+          originY: 'bottom',
+          overlayX: 'end',
+          overlayY: 'top',
+          offsetY: 22
+        }
+      ]"
+    >
+      <svg width="5" height="20" aria-hidden="true">
+        <g fill="currentColor" fill-rule="evenodd">
+          <circle cx="2.308" cy="2.308" r="2.308" />
+          <circle cx="2.308" cy="10" r="2.308" />
+          <circle cx="2.308" cy="17.692" r="2.308" />
+        </g>
+      </svg>
+    </button>
 
-<!--      @if (menuOpen()) {-->
-<!--        <ul class="header__dropdown" role="menu">-->
-<!--          <li role="none">-->
-<!--            &lt;!&ndash; сюда: routerLink на редактирование &ndash;&gt;-->
-<!--            <a class="header__dropdown-item" role="menuitem">Edit Board</a>-->
-<!--          </li>-->
-<!--          <li role="none">-->
-<!--            <button class="header__dropdown-item header__dropdown-item&#45;&#45;danger" type="button" role="menuitem">-->
-<!--              Delete Board-->
-<!--            </button>-->
-<!--          </li>-->
-<!--        </ul>-->
-<!--      }-->
-    </div>
+    <ng-template #boardMenu>
+      <div class="actions-menu" cdkMenu>
+        <button
+          class="actions-menu__item"
+          type="button"
+          cdkMenuItem
+          (cdkMenuItemTriggered)="editRequested.emit()"
+        >
+          Edit Board
+        </button>
+
+        <button
+          class="actions-menu__item actions-menu__item--delete"
+          type="button"
+          cdkMenuItem
+          (cdkMenuItemTriggered)="deleteRequested.emit()"
+        >
+          Delete Board
+        </button>
+      </div>
+    </ng-template>
   </div>
 </header>

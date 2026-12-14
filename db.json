@@ -241,12 +241,12 @@
         {
           "id": "launch-9-s1",
           "title": "Choose applications to compare",
-          "completed": true
+          "completed": false
         },
         {
           "id": "launch-9-s2",
           "title": "Document the main findings",
-          "completed": true
+          "completed": false
         }
       ]
     },

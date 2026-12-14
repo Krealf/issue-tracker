@@ -44,7 +44,7 @@
           class="actions-menu__item"
           type="button"
           cdkMenuItem
-          (cdkMenuItemTriggered)="editRequested.emit()"
+          (cdkMenuItemTriggered)="editTask()"
         >
           Edit Task
         </button>
@@ -53,7 +53,7 @@
           class="actions-menu__item actions-menu__item--delete"
           type="button"
           cdkMenuItem
-          (cdkMenuItemTriggered)="deleteRequested.emit()"
+          (cdkMenuItemTriggered)="deleteTask(taskResource.value()?.id)"
         >
           Delete Task
         </button>

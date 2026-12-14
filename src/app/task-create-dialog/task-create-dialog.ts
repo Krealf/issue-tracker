@@ -42,7 +42,7 @@ export class TaskCreateDialog {
       boardId: 'launch',
     };
 
-    this.taskService.create(task);
+    this.taskService.createTask(task).subscribe();
     this.dialogRef.close();
   }
 

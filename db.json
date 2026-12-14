@@ -4,28 +4,58 @@
       "id": "launch",
       "name": "Platform Launch",
       "columns": [
-        { "id": "launch-todo", "name": "Todo" },
-        { "id": "launch-doing", "name": "Doing" },
-        { "id": "launch-done", "name": "Done" }
+        {
+          "id": "launch-todo",
+          "name": "Todo"
+        },
+        {
+          "id": "launch-doing",
+          "name": "Doing"
+        },
+        {
+          "id": "launch-done",
+          "name": "Done"
+        }
       ]
     },
     {
       "id": "marketing",
       "name": "Marketing Plan",
       "columns": [
-        { "id": "marketing-backlog", "name": "Backlog" },
-        { "id": "marketing-progress", "name": "In Progress" },
-        { "id": "marketing-review", "name": "Review" },
-        { "id": "marketing-published", "name": "Published" }
+        {
+          "id": "marketing-backlog",
+          "name": "Backlog"
+        },
+        {
+          "id": "marketing-progress",
+          "name": "In Progress"
+        },
+        {
+          "id": "marketing-review",
+          "name": "Review"
+        },
+        {
+          "id": "marketing-published",
+          "name": "Published"
+        }
       ]
     },
     {
       "id": "roadmap",
       "name": "Roadmap",
       "columns": [
-        { "id": "roadmap-now", "name": "Now" },
-        { "id": "roadmap-next", "name": "Next" },
-        { "id": "roadmap-later", "name": "Later" }
+        {
+          "id": "roadmap-now",
+          "name": "Now"
+        },
+        {
+          "id": "roadmap-next",
+          "name": "Next"
+        },
+        {
+          "id": "roadmap-later",
+          "name": "Later"
+        }
       ]
     }
   ],
@@ -37,9 +67,21 @@
       "title": "Build UI for onboarding flow",
       "description": "Create the screens that guide new users through their first steps in the application.",
       "subtasks": [
-        { "id": "launch-1-s1", "title": "Build the welcome screen", "completed": false },
-        { "id": "launch-1-s2", "title": "Build the account setup screen", "completed": false },
-        { "id": "launch-1-s3", "title": "Check the layout on mobile", "completed": false }
+        {
+          "id": "launch-1-s1",
+          "title": "Build the welcome screen",
+          "completed": false
+        },
+        {
+          "id": "launch-1-s2",
+          "title": "Build the account setup screen",
+          "completed": false
+        },
+        {
+          "id": "launch-1-s3",
+          "title": "Check the layout on mobile",
+          "completed": false
+        }
       ]
     },
     {
@@ -49,9 +91,21 @@
       "title": "Build UI for search",
       "description": "Create a search interface that helps users find tasks by their title.",
       "subtasks": [
-        { "id": "launch-2-s1", "title": "Add the search input", "completed": false },
-        { "id": "launch-2-s2", "title": "Design the search results", "completed": false },
-        { "id": "launch-2-s3", "title": "Design the empty results state", "completed": false }
+        {
+          "id": "launch-2-s1",
+          "title": "Add the search input",
+          "completed": false
+        },
+        {
+          "id": "launch-2-s2",
+          "title": "Design the search results",
+          "completed": false
+        },
+        {
+          "id": "launch-2-s3",
+          "title": "Design the empty results state",
+          "completed": false
+        }
       ]
     },
     {
@@ -69,9 +123,21 @@
       "title": "Design settings and search pages",
       "description": "Prepare consistent layouts for the settings and search screens using the existing design system.",
       "subtasks": [
-        { "id": "launch-4-s1", "title": "Review the existing components", "completed": true },
-        { "id": "launch-4-s2", "title": "Prepare the settings layout", "completed": false },
-        { "id": "launch-4-s3", "title": "Prepare the search layout", "completed": false }
+        {
+          "id": "launch-4-s1",
+          "title": "Review the existing components",
+          "completed": true
+        },
+        {
+          "id": "launch-4-s2",
+          "title": "Prepare the settings layout",
+          "completed": false
+        },
+        {
+          "id": "launch-4-s3",
+          "title": "Prepare the search layout",
+          "completed": false
+        }
       ]
     },
     {
@@ -81,9 +147,21 @@
       "title": "Design onboarding flow",
       "description": "Plan a short onboarding flow that explains the main features without overwhelming new users.",
       "subtasks": [
-        { "id": "launch-5-s1", "title": "Define the onboarding steps", "completed": true },
-        { "id": "launch-5-s2", "title": "Write the introductory text", "completed": true },
-        { "id": "launch-5-s3", "title": "Review the flow with the team", "completed": false }
+        {
+          "id": "launch-5-s1",
+          "title": "Define the onboarding steps",
+          "completed": true
+        },
+        {
+          "id": "launch-5-s2",
+          "title": "Write the introductory text",
+          "completed": true
+        },
+        {
+          "id": "launch-5-s3",
+          "title": "Review the flow with the team",
+          "completed": false
+        }
       ]
     },
     {
@@ -117,9 +195,21 @@
       "title": "Conduct 5 wireframe tests",
       "description": "Test the main wireframes with five participants and record usability issues.",
       "subtasks": [
-        { "id": "launch-7-s1", "title": "Prepare the testing scenarios", "completed": true },
-        { "id": "launch-7-s2", "title": "Run the testing sessions", "completed": true },
-        { "id": "launch-7-s3", "title": "Summarise the feedback", "completed": true }
+        {
+          "id": "launch-7-s1",
+          "title": "Prepare the testing scenarios",
+          "completed": false
+        },
+        {
+          "id": "launch-7-s2",
+          "title": "Run the testing sessions",
+          "completed": false
+        },
+        {
+          "id": "launch-7-s3",
+          "title": "Summarise the feedback",
+          "completed": false
+        }
       ]
     },
     {
@@ -129,8 +219,16 @@
       "title": "Create wireframe prototype",
       "description": "Connect the main wireframes into a clickable prototype for usability testing.",
       "subtasks": [
-        { "id": "launch-8-s1", "title": "Connect the main screens", "completed": true },
-        { "id": "launch-8-s2", "title": "Check the prototype navigation", "completed": true }
+        {
+          "id": "launch-8-s1",
+          "title": "Connect the main screens",
+          "completed": true
+        },
+        {
+          "id": "launch-8-s2",
+          "title": "Check the prototype navigation",
+          "completed": true
+        }
       ]
     },
     {
@@ -140,8 +238,16 @@
       "title": "Competitor analysis",
       "description": "Review similar task management applications and identify their strengths and limitations.",
       "subtasks": [
-        { "id": "launch-9-s1", "title": "Choose applications to compare", "completed": true },
-        { "id": "launch-9-s2", "title": "Document the main findings", "completed": true }
+        {
+          "id": "launch-9-s1",
+          "title": "Choose applications to compare",
+          "completed": true
+        },
+        {
+          "id": "launch-9-s2",
+          "title": "Document the main findings",
+          "completed": true
+        }
       ]
     },
     {
@@ -151,9 +257,21 @@
       "title": "Plan the launch announcement",
       "description": "Outline the key messages and channels for the product launch announcement.",
       "subtasks": [
-        { "id": "marketing-1-s1", "title": "Define the key messages", "completed": false },
-        { "id": "marketing-1-s2", "title": "Choose the announcement channels", "completed": false },
-        { "id": "marketing-1-s3", "title": "Draft the announcement text", "completed": false }
+        {
+          "id": "marketing-1-s1",
+          "title": "Define the key messages",
+          "completed": false
+        },
+        {
+          "id": "marketing-1-s2",
+          "title": "Choose the announcement channels",
+          "completed": false
+        },
+        {
+          "id": "marketing-1-s3",
+          "title": "Draft the announcement text",
+          "completed": false
+        }
       ]
     },
     {
@@ -163,8 +281,16 @@
       "title": "Prepare a content calendar",
       "description": "Schedule blog posts and social media updates for the first month after launch.",
       "subtasks": [
-        { "id": "marketing-2-s1", "title": "Collect content ideas", "completed": false },
-        { "id": "marketing-2-s2", "title": "Assign publishing dates", "completed": false }
+        {
+          "id": "marketing-2-s1",
+          "title": "Collect content ideas",
+          "completed": false
+        },
+        {
+          "id": "marketing-2-s2",
+          "title": "Assign publishing dates",
+          "completed": false
+        }
       ]
     },
     {
@@ -174,13 +300,21 @@
       "title": "Write the launch email sequence",
       "description": "Create a series of onboarding emails for people who sign up before the launch.",
       "subtasks": [
-        { "id": "marketing-3-s1", "title": "Write the welcome email", "completed": true },
+        {
+          "id": "marketing-3-s1",
+          "title": "Write the welcome email",
+          "completed": true
+        },
         {
           "id": "marketing-3-s2",
           "title": "Write the feature highlights email",
           "completed": false
         },
-        { "id": "marketing-3-s3", "title": "Write the follow-up email", "completed": false }
+        {
+          "id": "marketing-3-s3",
+          "title": "Write the follow-up email",
+          "completed": false
+        }
       ]
     },
     {
@@ -190,8 +324,16 @@
       "title": "Design social media graphics",
       "description": "Prepare a consistent set of visuals for announcement posts.",
       "subtasks": [
-        { "id": "marketing-4-s1", "title": "Create the banner template", "completed": true },
-        { "id": "marketing-4-s2", "title": "Prepare the post visuals", "completed": false }
+        {
+          "id": "marketing-4-s1",
+          "title": "Create the banner template",
+          "completed": true
+        },
+        {
+          "id": "marketing-4-s2",
+          "title": "Prepare the post visuals",
+          "completed": false
+        }
       ]
     },
     {
@@ -201,8 +343,16 @@
       "title": "Review landing page copy",
       "description": "Check the landing page text for clarity and a consistent tone of voice.",
       "subtasks": [
-        { "id": "marketing-5-s1", "title": "Proofread the headlines", "completed": true },
-        { "id": "marketing-5-s2", "title": "Check the call-to-action wording", "completed": false }
+        {
+          "id": "marketing-5-s1",
+          "title": "Proofread the headlines",
+          "completed": true
+        },
+        {
+          "id": "marketing-5-s2",
+          "title": "Check the call-to-action wording",
+          "completed": false
+        }
       ]
     },
     {
@@ -212,8 +362,16 @@
       "title": "Publish the product teaser",
       "description": "Share a short teaser video to build interest before the launch.",
       "subtasks": [
-        { "id": "marketing-6-s1", "title": "Record the teaser", "completed": true },
-        { "id": "marketing-6-s2", "title": "Publish it on social channels", "completed": true }
+        {
+          "id": "marketing-6-s1",
+          "title": "Record the teaser",
+          "completed": true
+        },
+        {
+          "id": "marketing-6-s2",
+          "title": "Publish it on social channels",
+          "completed": true
+        }
       ]
     },
     {
@@ -231,9 +389,21 @@
       "title": "Implement board routing",
       "description": "Add routes for boards, task details and board editing.",
       "subtasks": [
-        { "id": "roadmap-1-s1", "title": "Define the route tree", "completed": true },
-        { "id": "roadmap-1-s2", "title": "Add the board page", "completed": true },
-        { "id": "roadmap-1-s3", "title": "Add the 404 page", "completed": false }
+        {
+          "id": "roadmap-1-s1",
+          "title": "Define the route tree",
+          "completed": true
+        },
+        {
+          "id": "roadmap-1-s2",
+          "title": "Add the board page",
+          "completed": true
+        },
+        {
+          "id": "roadmap-1-s3",
+          "title": "Add the 404 page",
+          "completed": false
+        }
       ]
     },
     {
@@ -243,8 +413,16 @@
       "title": "Move tasks between columns",
       "description": "Allow changing the column of a task directly from the task details.",
       "subtasks": [
-        { "id": "roadmap-2-s1", "title": "Choose the interaction pattern", "completed": false },
-        { "id": "roadmap-2-s2", "title": "Update the task column", "completed": false }
+        {
+          "id": "roadmap-2-s1",
+          "title": "Choose the interaction pattern",
+          "completed": false
+        },
+        {
+          "id": "roadmap-2-s2",
+          "title": "Update the task column",
+          "completed": false
+        }
       ]
     },
     {
@@ -262,9 +440,66 @@
       "title": "Add task search",
       "description": "Let users find tasks by title using a query parameter.",
       "subtasks": [
-        { "id": "roadmap-4-s1", "title": "Add the search field", "completed": false },
-        { "id": "roadmap-4-s2", "title": "Read the query parameter", "completed": false }
+        {
+          "id": "roadmap-4-s1",
+          "title": "Add the search field",
+          "completed": false
+        },
+        {
+          "id": "roadmap-4-s2",
+          "title": "Read the query parameter",
+          "completed": false
+        }
       ]
+    },
+    {
+      "id": "3WbdJNQgQh0",
+      "title": "fdfdfd",
+      "description": "",
+      "subtasks": [],
+      "columnId": "launch-todo",
+      "boardId": "launch"
+    },
+    {
+      "id": "I_MAhbsYjp8",
+      "title": "fffff",
+      "description": "",
+      "subtasks": [],
+      "columnId": "launch-todo",
+      "boardId": "launch"
+    },
+    {
+      "id": "OHid1qjwntc",
+      "title": "ававав",
+      "description": "",
+      "subtasks": [],
+      "columnId": "launch-todo",
+      "boardId": "launch"
+    },
+    {
+      "id": "6T_Qspb0xvY",
+      "title": "ааааа",
+      "description": "",
+      "subtasks": [],
+      "columnId": "launch-todo",
+      "boardId": "launch"
+    },
+    {
+      "id": "T3bbb38jxo8",
+      "title": "ааааа",
+      "description": "",
+      "subtasks": [],
+      "columnId": "launch-todo",
+      "boardId": "launch"
+    },
+    {
+      "id": "h5Xgt9bY4fc",
+      "title": "fbdhbfhdbhfbdhfbd",
+      "description": "",
+      "subtasks": [],
+      "columnId": "launch-todo",
+      "boardId": "launch"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

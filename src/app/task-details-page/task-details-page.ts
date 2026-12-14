@@ -10,10 +10,10 @@ import { ActivatedRoute, Router } from '@angular/router';
   template: '',
 })
 export class TaskDetailsPage {
-  private readonly destroyRef = inject(DestroyRef);
-  private readonly dialog = inject(Dialog);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly dialog = inject(Dialog);
 
   protected readonly taskId = input.required<Task['id']>();
 

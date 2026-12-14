@@ -1,4 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { Header } from '../header/header';
 import { BoardService } from '../services/board.service';
 import { Dashboard } from '../dashboard/dashboard';
@@ -24,7 +24,7 @@ export class BoardPage {
   });
 
   tasksResource = rxResource({
-    params: () => ({ boardId: this.boardId() }),
+    params: () => ({ boardId: this.boardId(), tasksVersion: this.taskService.tasksVersion() }),
     stream: ({ params }) => this.taskService.getTasksByBoardId(params.boardId),
   });
 }

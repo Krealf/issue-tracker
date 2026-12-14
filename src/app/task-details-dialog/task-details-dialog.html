@@ -1,7 +1,7 @@
 <section class="task-details" aria-labelledby="task-details-title">
   <header class="task-details__header">
     <h2 class="task-details__title" id="task-details-title">
-      {{ task()?.title }}
+      {{ taskResource.value()?.title }}
     </h2>
 
     <button
@@ -9,7 +9,6 @@
       type="button"
       aria-label="Task options"
       title="Task options are not implemented yet"
-      disabled
     >
       <svg width="5" height="20" viewBox="0 0 5 20" aria-hidden="true">
         <circle cx="2.5" cy="2.5" r="2" fill="currentColor" />

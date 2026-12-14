@@ -2,6 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { TaskService } from '../services/task.service';
 import { Subtask } from '../../types';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
+import { rxResource } from '@angular/core/rxjs-interop';
 
 export interface TaskDetailsData {
   taskId: string;
@@ -14,23 +15,25 @@ export interface TaskDetailsData {
 })
 export class TaskDetailsDialog {
   private readonly taskService = inject(TaskService);
-  private readonly data = inject<TaskDetailsData>(DIALOG_DATA);
   private readonly dialogRef = inject(DialogRef);
+  private readonly taskId = inject<TaskDetailsData>(DIALOG_DATA).taskId;
 
-  protected readonly taskId = this.data.taskId;
-  protected readonly subtasks = computed(() => this.task()?.subtasks ?? []);
-  protected readonly task = computed(() => this.taskService.getTask(this.taskId));
+  taskResource = rxResource({
+    params: () => ({ taskId: this.taskId, tasksVersion: this.taskService.tasksVersion() }),
+    stream: ({ params }) => this.taskService.getTaskById(params.taskId),
+  });
 
+  protected readonly subtasks = computed(() => this.taskResource.value()?.subtasks ?? []);
   protected readonly subtasksCount = computed(() => this.subtasks()?.length);
   protected readonly completedSubtasksCount = computed(() =>
     this.subtasks()?.reduce((acc, currentValue) => (currentValue.completed ? acc + 1 : acc), 0),
   );
   protected readonly description = computed(
-    () => this.task()?.description?.trim() || 'No description.',
+    () => this.taskResource.value()?.description?.trim() || 'No description.',
   );
 
   toggleSubtask(subtaskId: Subtask['id']) {
-    const task = this.task();
+    const task = this.taskResource.value();
 
     if (!task) return;
 
@@ -44,7 +47,7 @@ export class TaskDetailsDialog {
       return subtask;
     });
 
-    this.taskService.update(task.id, { subtasks: newSubtasks });
+    this.taskService.updateTask(task.id, { subtasks: newSubtasks }).subscribe();
   }
 
   close() {

@@ -2,7 +2,6 @@ import { Routes } from '@angular/router';
 import { BoardPage } from './board-page/board-page';
 import { TaskDetailsPage } from './task-details-page/task-details-page';
 import { TaskCreatePage } from './task-create-page/task-create-page';
-import { taskGuard } from './guards/task/task-guard';
 
 export const routes: Routes = [
   {
@@ -24,7 +23,6 @@ export const routes: Routes = [
       {
         path: 'tasks/:taskId',
         component: TaskDetailsPage,
-        canActivate: [taskGuard],
       },
       //   {
       //     path: 'edit',

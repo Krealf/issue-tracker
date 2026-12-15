@@ -9,10 +9,10 @@ import { ActivatedRoute, Router } from '@angular/router';
   template: '',
 })
 export class TaskCreatePage {
-  private readonly destroyRef = inject(DestroyRef);
-  private readonly dialog = inject(Dialog);
-  private router = inject(Router);
-  private route = inject(ActivatedRoute);
+  destroyRef = inject(DestroyRef);
+  dialog = inject(Dialog);
+  router = inject(Router);
+  route = inject(ActivatedRoute);
 
   constructor() {
     const dialogRef = this.dialog.open(TaskFormDialog, {

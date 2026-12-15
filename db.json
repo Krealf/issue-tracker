@@ -117,30 +117,6 @@
       "subtasks": []
     },
     {
-      "id": "launch-4",
-      "boardId": "launch",
-      "columnId": "launch-doing",
-      "title": "Design settings and search pages",
-      "description": "Prepare consistent layouts for the settings and search screens using the existing design system.",
-      "subtasks": [
-        {
-          "id": "launch-4-s1",
-          "title": "Review the existing components",
-          "completed": true
-        },
-        {
-          "id": "launch-4-s2",
-          "title": "Prepare the settings layout",
-          "completed": false
-        },
-        {
-          "id": "launch-4-s3",
-          "title": "Prepare the search layout",
-          "completed": false
-        }
-      ]
-    },
-    {
       "id": "launch-5",
       "boardId": "launch",
       "columnId": "launch-doing",
@@ -169,7 +145,7 @@
       "boardId": "launch",
       "columnId": "launch-doing",
       "title": "Research pricing points of various competitors and trial different business models",
-      "description": "Compare competitor pricing and prepare a first pricing proposal for the application.",
+      "description": "Compare competitor pricing and preparefdfdfdfdf",
       "subtasks": [
         {
           "id": "launch-6-s1",
@@ -179,11 +155,6 @@
         {
           "id": "launch-6-s2",
           "title": "Outline a business model that works for our solution",
-          "completed": false
-        },
-        {
-          "id": "launch-6-s3",
-          "title": "Ask potential customers about their pricing expectations",
           "completed": false
         }
       ]
@@ -451,6 +422,14 @@
           "completed": false
         }
       ]
+    },
+    {
+      "id": "onKJ2SyJgho",
+      "title": "fdfdfd",
+      "description": "",
+      "subtasks": [],
+      "columnId": "launch-todo",
+      "boardId": "launch"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

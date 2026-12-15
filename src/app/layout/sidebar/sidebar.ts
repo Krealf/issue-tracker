@@ -1,6 +1,6 @@
 import { Component, inject, model } from '@angular/core';
-import { BoardService } from '../services/board.service';
-import { ToggleSwitch } from '../toggle-switch/toggle-switch';
+import { BoardService } from '../../services/board.service';
+import { ToggleSwitch } from '../../shared/toggle-switch/toggle-switch';
 import { NgOptimizedImage } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { rxResource } from '@angular/core/rxjs-interop';

@@ -1,5 +1,5 @@
 import { Component, computed, input, output } from '@angular/core';
-import { Task } from '../../types';
+import { Task } from '../../../types';
 
 @Component({
   imports: [],

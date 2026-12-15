@@ -25,7 +25,7 @@
         [(ngModel)]="taskTitle"
       />
 
-      @if (!taskTitle.trim()) {
+      @if (!taskTitle().trim()) {
         <p class="task-form__message">Поле не должно быть пустым.</p>
       }
     </div>
@@ -47,7 +47,7 @@
       <legend class="task-form__label">Subtasks</legend>
 
       <div class="task-form__subtask-list">
-        @for (subtask of subtasks; track subtask.id) {
+        @for (subtask of subtasksList(); track subtask.id) {
           <div class="task-form__subtask">
             <label class="sr-only" for="task-subtask-{{ subtask.id }}">
               Subtask {{ subtask.id }}
@@ -83,7 +83,7 @@
         class="task-form__button task-form__button--secondary"
         type="button"
         (click)="addSubtask()"
-        [disabled]="subtasks.length === 5"
+        [disabled]="subtasksList().length === 5"
       >
         + Add New Subtask
       </button>
@@ -96,10 +96,11 @@
         class="task-form__control task-form__control--select"
         id="task-status"
         name="status"
+        [(ngModel)]="selectedColumn"
       >
-        <option value="todo">Todo</option>
-        <option value="doing">Doing</option>
-        <option value="done">Done</option>
+        <option value="launch-todo">Todo</option>
+        <option value="launch-doing">Doing</option>
+        <option value="launch-done">Done</option>
       </select>
     </div>
 
@@ -107,7 +108,7 @@
       class="task-form__button task-form__button--primary"
       type="button"
       (click)="submit()"
-      [disabled]="!taskTitle.trim()"
+      [disabled]="!taskTitle().trim()"
     >
       {{ data.mode === 'create' ? 'Create Task' : 'Save Changes' }}
     </button>

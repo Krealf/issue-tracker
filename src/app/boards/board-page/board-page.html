@@ -28,7 +28,7 @@
   } @else if (boardResource.hasValue()) {
     @let board = boardResource.value();
 
-    <app-header [boardName]="board.name" />
+    <app-board-header [boardName]="board.name" />
 
     <div class="board-page__content">
       @if (tasksResource.isLoading()) {
@@ -51,7 +51,7 @@
           <button type="button" (click)="tasksResource.reload()">Try again</button>
         </section>
       } @else if (tasksResource.hasValue()) {
-        <app-dashboard
+        <app-kanban-board
           [columns]="board.columns"
           [tasks]="tasksResource.value()"
         />

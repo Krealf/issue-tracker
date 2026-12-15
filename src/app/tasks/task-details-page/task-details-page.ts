@@ -1,71 +1,114 @@
 import { Component, DestroyRef, inject, input } from '@angular/core';
 import { Dialog } from '@angular/cdk/dialog';
 import { TaskDetailsDialog } from '../task-details-dialog/task-details-dialog';
-import { Task } from '../../types';
+import { Task } from '../../../types';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ConfirmDeleteDialog } from '../confirm-delete-dialog/confirm-delete-dialog';
+import { DeleteConfirmationDialog } from '../../shared/delete-confirmation-dialog/delete-confirmation-dialog';
+import { TaskService } from '../../services/task.service';
+
+export type TaskDetailsResult =
+  | {
+      type: 'delete';
+      title: string;
+    }
+  | {
+      type: 'edit';
+    };
 
 @Component({
   selector: 'app-task-details-page',
   template: '',
 })
 export class TaskDetailsPage {
+  private dialog = inject(Dialog);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
-  private readonly destroyRef = inject(DestroyRef);
-  private readonly dialog = inject(Dialog);
+  private destroyRef = inject(DestroyRef);
+  private taskService = inject(TaskService);
 
-  protected readonly taskId = input.required<Task['id']>();
-
-  openConfirmDeleteDialog() {
-    const dialogRef = this.dialog.open(ConfirmDeleteDialog, {
-      panelClass: 'app-dialog-panel',
-      backdropClass: 'app-dialog-backdrop',
-      ariaLabelledBy: 'confirm-delete-title',
-      data: {
-        type: "task",
-        title: this.taskId(),
-        taskId: this.taskId(),
-      },
-    });
-
-    dialogRef.closed.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
-      this.router.navigate(['../..'], {
-        relativeTo: this.route,
-      });
-    });
-
-    this.destroyRef.onDestroy(() => {
-      dialogRef.close();
-    });
-  }
+  readonly taskId = input.required<Task['id']>();
 
   ngOnInit() {
-    // Типизируем событие диалога, т.е. нам может прийти delete или edit
-    const dialogRef = this.dialog.open<'delete' | 'edit'>(TaskDetailsDialog, {
+    this.openDetails();
+  }
+
+  private defaultDialogConfiguration() {
+    return {
       panelClass: 'app-dialog-panel',
       backdropClass: 'app-dialog-backdrop',
+    };
+  }
+
+  private openDetails() {
+    const detailsDialogRef = this.dialog.open<TaskDetailsResult>(TaskDetailsDialog, {
+      ...this.defaultDialogConfiguration(),
       ariaLabelledBy: 'task-details-title',
       data: {
         taskId: this.taskId(),
       },
     });
 
-    // Подписываемся на уделение и возвращённое событие из диалога
-    dialogRef.closed.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((result) => {
-      if (result === 'delete') {
-        this.openConfirmDeleteDialog();
+    detailsDialogRef.closed.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((result) => {
+      if (result?.type === 'delete') {
+        this.openConfirmDeleteDialog(result.title);
         return;
       }
 
-      this.router.navigate(['../..'], {
-        relativeTo: this.route,
-      });
+      if (result?.type === 'edit') {
+        this.navigateToEdit();
+        return;
+      }
+
+      this.backToBoard();
     });
 
     this.destroyRef.onDestroy(() => {
-      dialogRef.close();
+      detailsDialogRef.close();
+    });
+  }
+
+  private openConfirmDeleteDialog(taskTitle: Task['title']) {
+    const deleteDialogRef = this.dialog.open<boolean>(DeleteConfirmationDialog, {
+      ...this.defaultDialogConfiguration(),
+      ariaLabelledBy: 'confirm-delete-title',
+      data: {
+        type: 'task',
+        title: taskTitle,
+      },
+    });
+
+    deleteDialogRef.closed.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((result) => {
+      if (result) {
+        this.deleteTask();
+        return;
+      }
+
+      this.backToBoard();
+    });
+
+    this.destroyRef.onDestroy(() => {
+      deleteDialogRef.close();
+    });
+  }
+
+  private deleteTask() {
+    this.taskService.deleteTask(this.taskId()).subscribe({
+      next: () => {
+        this.backToBoard();
+      },
+    });
+  }
+
+  private backToBoard() {
+    this.router.navigate(['../..'], {
+      relativeTo: this.route,
+    });
+  }
+
+  private navigateToEdit() {
+    this.router.navigate(['./edit'], {
+      relativeTo: this.route,
     });
   }
 }

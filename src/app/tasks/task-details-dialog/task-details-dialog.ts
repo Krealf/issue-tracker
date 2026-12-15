@@ -1,9 +1,10 @@
-import { Component, computed, inject, output } from '@angular/core';
-import { TaskService } from '../services/task.service';
-import { Subtask, Task } from '../../types';
+import { Component, computed, inject } from '@angular/core';
+import { TaskService } from '../../services/task.service';
+import { Subtask } from '../../../types';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
+import { TaskDetailsResult } from '../task-details-page/task-details-page';
 
 export interface TaskDetailsData {
   taskId: string;
@@ -16,21 +17,21 @@ export interface TaskDetailsData {
   imports: [CdkMenu, CdkMenuItem, CdkMenuTrigger],
 })
 export class TaskDetailsDialog {
-  private readonly taskService = inject(TaskService);
-  private readonly dialogRef = inject(DialogRef);
-  private readonly taskId = inject<TaskDetailsData>(DIALOG_DATA).taskId;
+  private taskService = inject(TaskService);
+  private dialogRef = inject<DialogRef<TaskDetailsResult>>(DialogRef);
+  private taskId = inject<TaskDetailsData>(DIALOG_DATA).taskId;
 
   taskResource = rxResource({
     params: () => ({ taskId: this.taskId, tasksVersion: this.taskService.tasksVersion() }),
     stream: ({ params }) => this.taskService.getTaskById(params.taskId),
   });
 
-  protected readonly subtasks = computed(() => this.taskResource.value()?.subtasks ?? []);
-  protected readonly subtasksCount = computed(() => this.subtasks()?.length);
-  protected readonly completedSubtasksCount = computed(() =>
-    this.subtasks()?.reduce((acc, currentValue) => (currentValue.completed ? acc + 1 : acc), 0),
+  readonly subtasks = computed(() => this.taskResource.value()?.subtasks ?? []);
+  readonly subtasksCount = computed(() => this.subtasks().length);
+  readonly completedSubtasksCount = computed(
+    () => this.subtasks().filter((subtask) => subtask.completed).length,
   );
-  protected readonly description = computed(
+  readonly description = computed(
     () => this.taskResource.value()?.description?.trim() || 'No description.',
   );
 
@@ -52,16 +53,20 @@ export class TaskDetailsDialog {
     this.taskService.updateTask(task.id, { subtasks: newSubtasks }).subscribe();
   }
 
-  editTask() {
-    console.log('Нажат кнопка изменения задачи');
+  requestDelete() {
+    const task = this.taskResource.value();
+
+    if (!task) return;
+
+    this.dialogRef.close({ type: 'delete', title: task.title });
   }
 
-  deleteTask(taskId: Task['id'] | undefined) {
-    if (taskId == null) {
-      return;
-    }
+  requestEdit() {
+    const task = this.taskResource.value();
 
-    this.dialogRef.close({ type: 'delete', title: this.taskResource.value()?.title });
+    if (!task) return;
+
+    this.dialogRef.close({ type: 'edit' });
   }
 
   close() {

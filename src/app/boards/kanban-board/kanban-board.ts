@@ -1,16 +1,15 @@
 import { Component, inject, input } from '@angular/core';
-import { Column, Task } from '../../types';
-import { TaskCard } from '../task-card/task-card';
-import { TaskService } from '../services/task.service';
+import { TaskCard } from '../../tasks/task-card/task-card';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Column, Task } from '../../../types';
 
 @Component({
   imports: [TaskCard],
-  selector: 'app-dashboard',
-  styleUrl: './dashboard.scss',
-  templateUrl: './dashboard.html',
+  selector: 'app-kanban-board',
+  styleUrl: './kanban-board.scss',
+  templateUrl: './kanban-board.html',
 })
-export class Dashboard {
+export class KanbanBoard {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   public readonly columns = input<Column[]>([]);

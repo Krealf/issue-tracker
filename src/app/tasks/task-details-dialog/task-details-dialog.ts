@@ -61,8 +61,7 @@ export class TaskDetailsDialog {
       return;
     }
 
-    this.taskService.deleteTask(taskId).subscribe();
-    this.close();
+    this.dialogRef.close({ type: 'delete', title: this.taskResource.value()?.title });
   }
 
   close() {

@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TaskCreateDialog } from './task-create-dialog';
+import { KanbanBoard } from './kanban-board';
 
-describe('TaskCreateDialog', () => {
-  let component: TaskCreateDialog;
-  let fixture: ComponentFixture<TaskCreateDialog>;
+describe('KanbanBoard', () => {
+  let component: KanbanBoard;
+  let fixture: ComponentFixture<KanbanBoard>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TaskCreateDialog],
+      imports: [KanbanBoard],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(TaskCreateDialog);
+    fixture = TestBed.createComponent(KanbanBoard);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

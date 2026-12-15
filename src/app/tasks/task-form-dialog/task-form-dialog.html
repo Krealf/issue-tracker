@@ -1,5 +1,5 @@
-<section class="task-create" aria-labelledby="task-create-title">
-  <button class="task-create__close" type="button" aria-label="Close" (click)="close()">
+<section class="task-form" aria-labelledby="task-form-title">
+  <button class="task-form__close" type="button" aria-label="Close" (click)="close()">
     <svg width="15" height="15" fill="none" aria-hidden="true">
       <g fill="currentColor" fill-rule="evenodd">
         <path d="m12.728 0 2.122 2.122L2.122 14.85 0 12.728z" />
@@ -8,14 +8,16 @@
     </svg>
   </button>
 
-  <h2 class="task-create__title" id="task-create-title">Add New Task</h2>
+  <h2 class="task-form__title" id="task-form-title">
+    {{ data.mode === 'create' ? 'Add New Task' : 'Edit Task' }}
+  </h2>
 
-  <div class="task-create__fields">
-    <div class="task-create__field">
-      <label class="task-create__label" for="task-title"> Title </label>
+  <div class="task-form__fields">
+    <div class="task-form__field">
+      <label class="task-form__label" for="task-title"> Title </label>
 
       <input
-        class="task-create__control"
+        class="task-form__control"
         id="task-title"
         name="title"
         type="text"
@@ -24,15 +26,15 @@
       />
 
       @if (!taskTitle.trim()) {
-        <p class="task-create__message">Поле не должно быть пустым.</p>
+        <p class="task-form__message">Поле не должно быть пустым.</p>
       }
     </div>
 
-    <div class="task-create__field">
-      <label class="task-create__label" for="task-description"> Description </label>
+    <div class="task-form__field">
+      <label class="task-form__label" for="task-description"> Description </label>
 
       <textarea
-        class="task-create__control task-create__control--textarea"
+        class="task-form__control task-form__control--textarea"
         id="task-description"
         name="description"
         rows="4"
@@ -41,18 +43,18 @@
       ></textarea>
     </div>
 
-    <fieldset class="task-create__subtasks">
-      <legend class="task-create__label">Subtasks</legend>
+    <fieldset class="task-form__subtasks">
+      <legend class="task-form__label">Subtasks</legend>
 
-      <div class="task-create__subtask-list">
+      <div class="task-form__subtask-list">
         @for (subtask of subtasks; track subtask.id) {
-          <div class="task-create__subtask">
+          <div class="task-form__subtask">
             <label class="sr-only" for="task-subtask-{{ subtask.id }}">
               Subtask {{ subtask.id }}
             </label>
 
             <input
-              class="task-create__control"
+              class="task-form__control"
               id="task-subtask-{{ subtask.id }}"
               name="subtask-{{ subtask.id }}"
               type="text"
@@ -61,7 +63,7 @@
             />
 
             <button
-              class="task-create__remove"
+              class="task-form__remove"
               type="button"
               aria-label="Remove subtask {{ subtask.id }}"
               (click)="removeSubtask(subtask.id)"
@@ -78,7 +80,7 @@
       </div>
 
       <button
-        class="task-create__button task-create__button--secondary"
+        class="task-form__button task-form__button--secondary"
         type="button"
         (click)="addSubtask()"
         [disabled]="subtasks.length === 5"
@@ -87,11 +89,11 @@
       </button>
     </fieldset>
 
-    <div class="task-create__field">
-      <label class="task-create__label" for="task-status"> Status </label>
+    <div class="task-form__field">
+      <label class="task-form__label" for="task-status"> Status </label>
 
       <select
-        class="task-create__control task-create__control--select"
+        class="task-form__control task-form__control--select"
         id="task-status"
         name="status"
       >
@@ -102,12 +104,12 @@
     </div>
 
     <button
-      class="task-create__button task-create__button--primary"
+      class="task-form__button task-form__button--primary"
       type="button"
-      (click)="createTask()"
+      (click)="submit()"
       [disabled]="!taskTitle.trim()"
     >
-      Create Task
+      {{ data.mode === 'create' ? 'Create Task' : 'Save Changes' }}
     </button>
   </div>
 </section>

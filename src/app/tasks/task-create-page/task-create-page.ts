@@ -1,30 +1,27 @@
-import { Component, DestroyRef, inject, input } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
 import { Dialog } from '@angular/cdk/dialog';
-import { TaskDetailsDialog } from '../task-details-dialog/task-details-dialog';
-import { Task } from '../../types';
+import { TaskFormDialog } from '../task-form-dialog/task-form-dialog';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
-  selector: 'app-task-details-page',
+  selector: 'app-task-create-page',
   template: '',
 })
-export class TaskDetailsPage {
-  private router = inject(Router);
-  private route = inject(ActivatedRoute);
+export class TaskCreatePage {
   private readonly destroyRef = inject(DestroyRef);
   private readonly dialog = inject(Dialog);
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
 
-  protected readonly taskId = input.required<Task['id']>();
-
-  ngOnInit() {
-    const dialogRef = this.dialog.open(TaskDetailsDialog, {
+  constructor() {
+    const dialogRef = this.dialog.open(TaskFormDialog, {
       panelClass: 'app-dialog-panel',
       backdropClass: 'app-dialog-backdrop',
-      ariaLabelledBy: 'task-details-title',
+      ariaLabelledBy: 'task-form-title',
       data: {
-        taskId: this.taskId(),
-      },
+        mode: 'create'
+      }
     });
 
     dialogRef.closed.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {

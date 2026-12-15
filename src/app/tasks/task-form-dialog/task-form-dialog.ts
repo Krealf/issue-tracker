@@ -2,25 +2,29 @@ import { Component, inject } from '@angular/core';
 import { TaskService } from '../services/task.service';
 import { Task } from '../../types';
 import { FormsModule } from '@angular/forms';
-import { DialogRef } from '@angular/cdk/dialog';
+import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { TASK_CONFIG } from '../config/task-config.token';
+
+export type TaskFormData = { mode: 'create' } | { mode: 'edit'; taskId: Task['id'] };
 
 @Component({
   imports: [FormsModule],
-  selector: 'app-task-create-dialog',
-  styleUrl: './task-create-dialog.scss',
-  templateUrl: './task-create-dialog.html',
+  selector: 'app-task-form-dialog',
+  styleUrl: './task-form-dialog.scss',
+  templateUrl: './task-form-dialog.html',
 })
-export class TaskCreateDialog {
+export class TaskFormDialog {
   private readonly taskService = inject(TaskService);
   private readonly taskConfig = inject(TASK_CONFIG);
   private readonly dialogRef = inject(DialogRef);
+
+  protected readonly data = inject<TaskFormData>(DIALOG_DATA);
 
   protected taskTitle = '';
   protected taskDescription = '';
   protected subtasks: Task['subtasks'] = [];
 
-  createTask() {
+  submit() {
     this.taskTitle = this.taskTitle.trim();
     if (!this.taskTitle) {
       return;

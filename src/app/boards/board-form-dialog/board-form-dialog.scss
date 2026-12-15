@@ -1,26 +1,20 @@
-@use '../../styles/helpers' as *;
+@use '../../../styles/helpers/index' as *;
 
 :host {
   display: block;
-  position: relative;
 }
 
-.task-create {
-  --color-secondary-background: rgb(99 95 199 / 10%);
-  --color-secondary-hover: rgb(99 95 199 / 20%);
+.board-edit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
 
   &__title {
-    margin: 0 0 var(--section-gap);
+    margin: 0;
 
     font-size: rem(18);
     font-weight: 700;
     line-height: rem(23);
-  }
-
-  &__fields {
-    display: flex;
-    flex-direction: column;
-    gap: var(--section-gap);
   }
 
   &__field {
@@ -32,7 +26,6 @@
   &__label {
     display: block;
     padding: 0;
-
     color: var(--color-muted);
 
     font-size: rem(12);
@@ -57,28 +50,28 @@
     font-weight: 500;
     line-height: rem(23);
 
+    transition: border-color var(--transition-duration);
+
     &::placeholder {
       color: var(--color-text);
       opacity: 0.25;
     }
 
+    @include hover {
+      border-color: var(--color-primary);
+    }
+
     &:focus-visible {
       border-color: var(--color-primary);
-      outline: rem(2) solid var(--color-primary);
-      outline-offset: rem(1);
+      outline: rem(1) solid var(--color-primary);
     }
 
-    &--textarea {
-      min-height: rem(112);
-      resize: vertical;
-    }
-
-    &--select {
-      cursor: pointer;
+    &[aria-invalid='true'] {
+      border-color: var(--color-destructive);
     }
   }
 
-  &__subtasks {
+  &__columns {
     min-width: 0;
     margin: 0;
     padding: 0;
@@ -89,14 +82,14 @@
     }
   }
 
-  &__subtask-list {
+  &__column-list {
     display: flex;
     flex-direction: column;
     gap: rem(12);
     margin-bottom: rem(12);
   }
 
-  &__subtask {
+  &__column {
     display: flex;
     align-items: center;
     gap: rem(12);
@@ -115,14 +108,8 @@
     background: transparent;
     border: 0;
 
-    &:disabled {
-      opacity: var(--button-disabled-opacity);
-    }
-
-    &:not(:disabled) {
-      @include hover {
-        color: var(--color-destructive);
-      }
+    @include hover {
+      color: var(--color-destructive);
     }
   }
 
@@ -139,14 +126,11 @@
     font-size: rem(13);
     font-weight: 700;
     line-height: rem(23);
-    text-align: center;
 
-    transition:
-      background-color var(--transition-duration),
-      opacity var(--transition-duration);
+    transition: background-color var(--transition-duration);
 
     &:disabled {
-      opacity: var(--button-disabled-opacity);
+      opacity: var(--disabled-opacity);
     }
 
     &--primary {
@@ -169,34 +153,6 @@
           background: var(--color-secondary-hover);
         }
       }
-    }
-  }
-
-  &__message {
-    margin: 0;
-
-    color: var(--color-destructive);
-
-    font-size: rem(12);
-    font-weight: 500;
-    line-height: rem(18);
-  }
-
-  &__close {
-    position: absolute;
-    right: rem(2);
-    display: grid;
-    place-items: center;
-    width: rem(24);
-    height: rem(24);
-    padding: 0;
-    color: var(--color-muted);
-    background: transparent;
-    border: 0;
-    cursor: pointer;
-
-    @include hover {
-      color: var(--color-primary);
     }
   }
 }

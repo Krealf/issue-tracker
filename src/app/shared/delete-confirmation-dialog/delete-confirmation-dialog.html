@@ -1,0 +1,36 @@
+<section class="confirm-delete">
+  <h2 class="confirm-delete__title" id="confirm-delete-title">
+    @if (this.data.type === 'board') {
+      Delete this board?
+    } @else {
+      Delete this task?
+    }
+  </h2>
+
+  <p class="confirm-delete__description">
+    @if (this.data.type === 'board') {
+      Are you sure you want to delete the ‘{{ this.data.title }}’ board?
+        This action will remove all columns and tasks and cannot be reversed.
+    } @else {
+      Are you sure you want to delete the ‘{{ this.data.title }}’ task and its subtasks? This action cannot be reversed.
+    }
+  </p>
+
+  <div class="confirm-delete__actions">
+    <button
+      class="confirm-delete__button confirm-delete__button--danger"
+      type="button"
+      (click)="confirm()"
+    >
+      Delete
+    </button>
+
+    <button
+      class="confirm-delete__button confirm-delete__button--secondary"
+      type="button"
+      (click)="cancel()"
+    >
+      Cancel
+    </button>
+  </div>
+</section>

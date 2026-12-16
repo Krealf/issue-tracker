@@ -1,8 +1,9 @@
-import { Component, DestroyRef, inject } from '@angular/core';
+import { Component, DestroyRef, inject, Signal } from '@angular/core';
 import { Dialog } from '@angular/cdk/dialog';
 import { TaskFormDialog } from '../task-form-dialog/task-form-dialog';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, ROUTER_OUTLET_DATA } from '@angular/router';
+import { Board } from '../../../types';
 
 @Component({
   selector: 'app-task-create-page',
@@ -14,24 +15,31 @@ export class TaskCreatePage {
   router = inject(Router);
   route = inject(ActivatedRoute);
 
+  readonly routerOutletData = inject(ROUTER_OUTLET_DATA) as Signal<{ board: Board }>;
+
   constructor() {
     const dialogRef = this.dialog.open(TaskFormDialog, {
       panelClass: 'app-dialog-panel',
       backdropClass: 'app-dialog-backdrop',
       ariaLabelledBy: 'task-form-title',
       data: {
-        mode: 'create'
-      }
+        mode: 'create',
+        board: this.routerOutletData().board,
+      },
     });
 
     dialogRef.closed.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
-      this.router.navigate(['../..'], {
-        relativeTo: this.route,
-      });
+      this.backToBoard();
     });
 
     this.destroyRef.onDestroy(() => {
       dialogRef.close();
+    });
+  }
+
+  backToBoard() {
+    this.router.navigate(['../..'], {
+      relativeTo: this.route,
     });
   }
 }

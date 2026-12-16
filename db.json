@@ -109,29 +109,21 @@
       ]
     },
     {
-      "id": "launch-3",
-      "boardId": "launch",
-      "columnId": "launch-todo",
-      "title": "Build settings UI",
-      "description": "Prepare the settings screen with sections for profile details and application preferences.",
-      "subtasks": []
-    },
-    {
       "id": "launch-5",
       "boardId": "launch",
       "columnId": "launch-doing",
-      "title": "Design onboarding flow",
-      "description": "Plan a short onboarding flow that explains the main features without overwhelming new users.",
+      "title": "Design onboafdfdfdfd",
+      "description": "Plan a short onboarding flow that explains the main features without overwhelming new users.fdfdfdавававfdfdfd",
       "subtasks": [
         {
           "id": "launch-5-s1",
           "title": "Define the onboarding steps",
-          "completed": true
+          "completed": false
         },
         {
           "id": "launch-5-s2",
           "title": "Write the introductory text",
-          "completed": true
+          "completed": false
         },
         {
           "id": "launch-5-s3",
@@ -155,30 +147,6 @@
         {
           "id": "launch-6-s2",
           "title": "Outline a business model that works for our solution",
-          "completed": false
-        }
-      ]
-    },
-    {
-      "id": "launch-7",
-      "boardId": "launch",
-      "columnId": "launch-done",
-      "title": "Conduct 5 wireframe tests",
-      "description": "Test the main wireframes with five participants and record usability issues.",
-      "subtasks": [
-        {
-          "id": "launch-7-s1",
-          "title": "Prepare the testing scenarios",
-          "completed": false
-        },
-        {
-          "id": "launch-7-s2",
-          "title": "Run the testing sessions",
-          "completed": false
-        },
-        {
-          "id": "launch-7-s3",
-          "title": "Summarise the feedback",
           "completed": false
         }
       ]
@@ -424,11 +392,11 @@
       ]
     },
     {
-      "id": "onKJ2SyJgho",
-      "title": "fdfdfd",
+      "id": "hPzki2yetU0",
+      "title": "fgdfdfd",
       "description": "",
       "subtasks": [],
-      "columnId": "launch-todo",
+      "columnId": "",
       "boardId": "launch"
     }
   ],

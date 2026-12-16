@@ -9,10 +9,10 @@
   </button>
 
   <h2 class="task-form__title" id="task-form-title">
-    {{ data.mode === 'create' ? 'Add New Task' : 'Edit Task' }}
+    {{ taskFormData.mode === 'create' ? 'Add New Task' : 'Edit Task' }}
   </h2>
 
-  <div class="task-form__fields">
+  <fieldset class="task-form__fields" [disabled]="isSaving()">
     <div class="task-form__field">
       <label class="task-form__label" for="task-title"> Title </label>
 
@@ -98,19 +98,55 @@
         name="status"
         [(ngModel)]="selectedColumn"
       >
-        <option value="launch-todo">Todo</option>
-        <option value="launch-doing">Doing</option>
-        <option value="launch-done">Done</option>
+        @for (column of boardColumns; track column.id) {
+          <option value="{{ column.id }}">{{ column.name }}</option>
+        }
       </select>
     </div>
+
+    @if (errorMessage(); as error) {
+      <div class="task-form__error" role="alert">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 7v6" />
+          <path d="M12 17h.01" />
+        </svg>
+
+        <div>
+          <p class="task-form__error-title">
+            Не удалось сохранить задачу
+          </p>
+
+          <p class="task-form__error-description">
+            {{ error }}
+          </p>
+        </div>
+      </div>
+    }
 
     <button
       class="task-form__button task-form__button--primary"
       type="button"
       (click)="submit()"
-      [disabled]="!taskTitle().trim()"
+      [disabled]="!taskTitle().trim() || isSaving() || boardColumns.length === 0"
+      [attr.aria-busy]="isSaving()"
     >
-      {{ data.mode === 'create' ? 'Create Task' : 'Save Changes' }}
+      @if (isSaving()) {
+        <span class="task-form__spinner" aria-hidden="true"></span>
+
+        {{ taskFormData.mode === 'create' ? 'Creating...' : 'Saving...' }}
+      } @else {
+        {{ taskFormData.mode === 'create' ? 'Create Task' : 'Save Changes' }}
+      }
     </button>
-  </div>
+  </fieldset>
 </section>

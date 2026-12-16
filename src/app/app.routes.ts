@@ -35,6 +35,7 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    loadComponent: () => import('./shared/not-found-page/not-found-page').then((m) => m.NotFoundPage),
+    loadComponent: () =>
+      import('./shared/not-found-page/not-found-page').then((m) => m.NotFoundPage),
   },
 ];

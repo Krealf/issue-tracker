@@ -14,9 +14,7 @@ export class TaskService {
 
   public createTask(newTask: Task) {
     return this.http.post(`${this.url}`, newTask).pipe(
-      tap((response) => {
-        console.log('Сырой ответ от сервера при создании задачи:', response);
-
+      tap(() => {
         this._tasksVersion.update((value) => value + 1);
       }),
     );
@@ -24,9 +22,7 @@ export class TaskService {
 
   public updateTask(taskId: Task['id'], updatedFields: Partial<Task>) {
     return this.http.patch(`${this.url}/${taskId}`, updatedFields).pipe(
-      tap((response) => {
-        console.log('Сырой ответ от сервера при обновлении задачи:', response);
-
+      tap(() => {
         this._tasksVersion.update((value) => value + 1);
       }),
     );
@@ -34,9 +30,7 @@ export class TaskService {
 
   public deleteTask(taskId: string) {
     return this.http.delete(`${this.url}/${taskId}`).pipe(
-      tap((response) => {
-        console.log('Сырой ответ от сервера при удалении задачи:', response);
-
+      tap(() => {
         this._tasksVersion.update((value) => value + 1);
       }),
     );

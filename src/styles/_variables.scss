@@ -13,6 +13,10 @@
   --color-doing: #8471f2;
   --color-done: #67e2ae;
   --color-on-primary: #ffffff;
+  --color-menu: var(--color-surface);
+  --color-destructive-hover: #ff9898;
+  --color-secondary-background: rgb(99 95 199 / 10%);
+  --color-secondary-hover: rgb(99 95 199 / 25%);
 
   --sidebar-width: #{rem(300)};
   --header-height: #{rem(96)};
@@ -24,6 +28,7 @@
   --radius-button: #{rem(24)};
 
   --shadow-card: 0 #{rem(4)} #{rem(6)} rgb(54 78 126 / 10%);
+  --shadow-menu: 0 #{rem(10)} #{rem(20)} rgb(54 78 126 / 25%);
 
   --transition-duration: 0.2s;
 
@@ -40,9 +45,10 @@ app-root[data-theme='light'] {
   color-scheme: light;
 }
 
-app-root[data-theme='dark'] {
+app-root[data-theme='dark'], body:has(app-root[data-theme='dark']) .cdk-overlay-container {
   color-scheme: dark;
 
+  --color-menu: var(--color-background);
   --color-text: #ffffff;
   --color-muted: #a7b1c2;
   --color-border: #3e3f4e;

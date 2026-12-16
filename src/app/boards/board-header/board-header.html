@@ -1,0 +1,55 @@
+<header class="header">
+  <h1 class="header__title">{{ boardName() }}</h1>
+
+  <div class="header__actions">
+    <a class="header__add-task" routerLink="tasks/new">
+      + Add New Task
+    </a>
+
+    <button
+      class="header__menu"
+      type="button"
+      aria-label="Board options"
+      [cdkMenuTriggerFor]="boardMenu"
+      [cdkMenuPosition]="[
+        {
+          originX: 'end',
+          originY: 'bottom',
+          overlayX: 'end',
+          overlayY: 'top',
+          offsetY: 22
+        }
+      ]"
+    >
+      <svg width="5" height="20" aria-hidden="true">
+        <g fill="currentColor" fill-rule="evenodd">
+          <circle cx="2.308" cy="2.308" r="2.308" />
+          <circle cx="2.308" cy="10" r="2.308" />
+          <circle cx="2.308" cy="17.692" r="2.308" />
+        </g>
+      </svg>
+    </button>
+
+    <ng-template #boardMenu>
+      <div class="actions-menu" cdkMenu>
+        <button
+          class="actions-menu__item"
+          type="button"
+          cdkMenuItem
+          (cdkMenuItemTriggered)="editRequested.emit()"
+        >
+          Edit Board
+        </button>
+
+        <button
+          class="actions-menu__item actions-menu__item--delete"
+          type="button"
+          cdkMenuItem
+          (cdkMenuItemTriggered)="deleteRequested.emit()"
+        >
+          Delete Board
+        </button>
+      </div>
+    </ng-template>
+  </div>
+</header>

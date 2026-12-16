@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { Sidebar } from './sidebar/sidebar';
+import { Sidebar } from './layout/sidebar/sidebar';
 import { RouterOutlet } from '@angular/router';
 import { BoardService } from './services/board.service';
 

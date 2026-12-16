@@ -1,0 +1,65 @@
+<section class="board-edit">
+  <h2 class="board-edit__title" id="board-edit-title">
+    Edit Board
+  </h2>
+
+  <div class="board-edit__field">
+    <label class="board-edit__label" for="board-name">
+      Board Name
+    </label>
+
+    <input
+      class="board-edit__control"
+      id="board-name"
+      type="text"
+      name="boardName"
+      placeholder="e.g. Web Design"
+    />
+  </div>
+
+  <fieldset class="board-edit__columns">
+    <legend class="board-edit__label">
+      Board Columns
+    </legend>
+
+    <div class="board-edit__column-list">
+      <!-- Здесь твой @for -->
+
+      <div class="board-edit__column">
+        <input
+          class="board-edit__control"
+          type="text"
+          aria-label="Column name"
+          value="Todo"
+        />
+
+        <button
+          class="board-edit__remove"
+          type="button"
+          aria-label="Remove column"
+        >
+          <svg width="15" height="15" fill="none" aria-hidden="true">
+            <g fill="currentColor" fill-rule="evenodd">
+              <path d="m12.728 0 2.122 2.122L2.122 14.85 0 12.728z" />
+              <path d="M0 2.122 2.122 0 14.85 12.728l-2.122 2.122z" />
+            </g>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <button
+      class="board-edit__button board-edit__button--secondary"
+      type="button"
+    >
+      + Add New Column
+    </button>
+  </fieldset>
+
+  <button
+    class="board-edit__button board-edit__button--primary"
+    type="button"
+  >
+    Save Changes
+  </button>
+</section>

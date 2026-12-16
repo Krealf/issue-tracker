@@ -16,10 +16,10 @@ export class DialogService {
   readonly request = this._request.asReadonly();
 
   open(request: DialogRequest): void {
-    this._request.set(request)
+    this._request.set(request);
   }
 
   close(): void {
-    this._request.set(null)
+    this._request.set(null);
   }
 }

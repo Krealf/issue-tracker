@@ -110,7 +110,7 @@ flowchart TD
   TaskCreatePage["TaskCreatePage (route: tasks/new)"]:::page
   TaskDetailsPage["TaskDetailsPage (route: tasks/:taskId)"]:::page
   CdkDialog(["CDK Dialog"]):::out
-  TaskCreateDialog["TaskCreateDialog"]:::ui
+  TaskFormDialog["TaskFormDialog"]:::ui
   TaskDetailsDialog["TaskDetailsDialog"]:::ui
   NotFound["NotFoundPage (lazy, route: **)"]:::page
 
@@ -136,7 +136,7 @@ flowchart TD
   OutletBoard -. "tasks/:taskId" .-> TaskDetailsPage
   TaskCreatePage -. "open()" .-> CdkDialog
   TaskDetailsPage -. "open(data)" .-> CdkDialog
-  CdkDialog -.-> TaskCreateDialog
+  CdkDialog -.-> TaskFormDialog
   CdkDialog -.-> TaskDetailsDialog
 
   BoardGuard --> BoardService
@@ -147,9 +147,9 @@ flowchart TD
   Sidebar --> BoardService
   BoardPage --> BoardService
   Dashboard --> TaskService
-  TaskCreateDialog --> TaskService
+  TaskFormDialog --> TaskService
   TaskDetailsDialog --> TaskService
-  TaskCreateDialog --> TaskConfig
+  TaskFormDialog --> TaskConfig
   TaskService --> TaskConfig
   TaskService --> Seed
 ```
@@ -160,7 +160,7 @@ flowchart TD
 | --- | --- |
 | Сервисы (`TaskService`, `BoardService`) | Хранят состояние в сигналах и изменяют его через методы |
 | Компоненты маршрутов (`BoardPage`, `TaskCreatePage`, `TaskDetailsPage`) | Читают параметры URL; `BoardPage` рисует доску, остальные только открывают и закрывают диалоги |
-| Диалоги (`TaskCreateDialog`, `TaskDetailsDialog`) | Содержимое модальных окон; данные получают через `DIALOG_DATA`, закрываются через `DialogRef` |
+| Диалоги (`TaskFormDialog`, `TaskDetailsDialog`) | Содержимое модальных окон; данные получают через `DIALOG_DATA`, закрываются через `DialogRef` |
 | Презентационные компоненты (`Header`, `Dashboard`, `TaskCard`) | Отображают данные и сообщают о действиях |
 
 ## Проверка перед сдачей

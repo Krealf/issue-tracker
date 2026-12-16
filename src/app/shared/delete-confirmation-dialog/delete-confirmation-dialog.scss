@@ -1,0 +1,133 @@
+@use '../../../styles/helpers/index' as *;
+
+:host {
+  display: block;
+}
+
+.confirm-delete {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+
+  &__title {
+    margin: 0;
+    color: var(--color-destructive);
+
+    font-size: rem(18);
+    font-weight: 700;
+    line-height: rem(23);
+  }
+
+  &__description {
+    margin: 0;
+    color: var(--color-muted);
+
+    font-size: rem(13);
+    font-weight: 500;
+    line-height: rem(23);
+
+    overflow-wrap: anywhere;
+  }
+
+  &__actions {
+    display: flex;
+    gap: rem(16);
+
+    @include mobile-s {
+      flex-direction: column;
+    }
+  }
+
+  &__button {
+    @include flex-center;
+
+    flex: 1;
+    min-height: var(--control-height);
+    padding: rem(8) rem(16);
+
+    border: 0;
+    border-radius: var(--radius-button);
+
+    font-size: rem(13);
+    font-weight: 700;
+    line-height: rem(23);
+
+    transition: background-color var(--transition-duration);
+
+    &--danger {
+      color: var(--color-on-primary);
+      background: var(--color-destructive);
+
+      @include hover {
+        background: var(--color-destructive-hover);
+      }
+    }
+
+    &--secondary {
+      color: var(--color-primary);
+      background: var(--color-secondary-background);
+
+      @include hover {
+        background: var(--color-secondary-hover);
+      }
+    }
+  }
+}
+
+.confirm-delete {
+  &__error {
+    margin: 0;
+    padding: rem(12) rem(16);
+
+    color: var(--color-text);
+    background: color-mix(
+      in srgb,
+      var(--color-destructive) 10%,
+      transparent
+    );
+
+    border-left: rem(3) solid var(--color-destructive);
+    border-radius: var(--radius-card);
+
+    font-size: rem(13);
+    font-weight: 500;
+    line-height: rem(20);
+
+    overflow-wrap: anywhere;
+  }
+
+  &__button {
+    gap: rem(8);
+
+    &:disabled {
+      cursor: progress;
+    }
+
+    &--danger:disabled {
+      background: var(--color-destructive);
+    }
+
+    &--secondary:disabled {
+      background: var(--color-secondary-background);
+      opacity: var(--disabled-opacity);
+    }
+  }
+
+  &__spinner {
+    @include square(rem(16));
+
+    border: rem(2) solid rgb(255 255 255 / 40%);
+    border-top-color: currentColor;
+    border-radius: 50%;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: delete-spin 0.8s linear infinite;
+    }
+  }
+}
+
+@keyframes delete-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}

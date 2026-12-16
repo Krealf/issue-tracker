@@ -1,0 +1,152 @@
+<section class="task-form" aria-labelledby="task-form-title">
+  <button class="task-form__close" type="button" aria-label="Close" (click)="close()">
+    <svg width="15" height="15" fill="none" aria-hidden="true">
+      <g fill="currentColor" fill-rule="evenodd">
+        <path d="m12.728 0 2.122 2.122L2.122 14.85 0 12.728z" />
+        <path d="M0 2.122 2.122 0 14.85 12.728l-2.122 2.122z" />
+      </g>
+    </svg>
+  </button>
+
+  <h2 class="task-form__title" id="task-form-title">
+    {{ taskFormData.mode === 'create' ? 'Add New Task' : 'Edit Task' }}
+  </h2>
+
+  <fieldset class="task-form__fields" [disabled]="isSaving()">
+    <div class="task-form__field">
+      <label class="task-form__label" for="task-title"> Title </label>
+
+      <input
+        class="task-form__control"
+        id="task-title"
+        name="title"
+        type="text"
+        placeholder="e.g. Take coffee break"
+        [(ngModel)]="taskTitle"
+      />
+
+      @if (!taskTitle().trim()) {
+        <p class="task-form__message">Поле не должно быть пустым.</p>
+      }
+    </div>
+
+    <div class="task-form__field">
+      <label class="task-form__label" for="task-description"> Description </label>
+
+      <textarea
+        class="task-form__control task-form__control--textarea"
+        id="task-description"
+        name="description"
+        rows="4"
+        placeholder="e.g. It's always good to take a break. This 15 minute break will recharge the batteries a little."
+        [(ngModel)]="taskDescription"
+      ></textarea>
+    </div>
+
+    <fieldset class="task-form__subtasks">
+      <legend class="task-form__label">Subtasks</legend>
+
+      <div class="task-form__subtask-list">
+        @for (subtask of subtasksList(); track subtask.id) {
+          <div class="task-form__subtask">
+            <label class="sr-only" for="task-subtask-{{ subtask.id }}">
+              Subtask {{ subtask.id }}
+            </label>
+
+            <input
+              class="task-form__control"
+              id="task-subtask-{{ subtask.id }}"
+              name="subtask-{{ subtask.id }}"
+              type="text"
+              placeholder="e.g. Make coffee"
+              [(ngModel)]="subtask.title"
+            />
+
+            <button
+              class="task-form__remove"
+              type="button"
+              aria-label="Remove subtask {{ subtask.id }}"
+              (click)="removeSubtask(subtask.id)"
+            >
+              <svg width="15" height="15" fill="none" aria-hidden="true">
+                <g fill="currentColor" fill-rule="evenodd">
+                  <path d="m12.728 0 2.122 2.122L2.122 14.85 0 12.728z" />
+                  <path d="M0 2.122 2.122 0 14.85 12.728l-2.122 2.122z" />
+                </g>
+              </svg>
+            </button>
+          </div>
+        }
+      </div>
+
+      <button
+        class="task-form__button task-form__button--secondary"
+        type="button"
+        (click)="addSubtask()"
+        [disabled]="subtasksList().length === 5"
+      >
+        + Add New Subtask
+      </button>
+    </fieldset>
+
+    <div class="task-form__field">
+      <label class="task-form__label" for="task-status"> Status </label>
+
+      <select
+        class="task-form__control task-form__control--select"
+        id="task-status"
+        name="status"
+        [(ngModel)]="selectedColumn"
+      >
+        @for (column of boardColumns; track column.id) {
+          <option value="{{ column.id }}">{{ column.name }}</option>
+        }
+      </select>
+    </div>
+
+    @if (errorMessage(); as error) {
+      <div class="task-form__error" role="alert">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 7v6" />
+          <path d="M12 17h.01" />
+        </svg>
+
+        <div>
+          <p class="task-form__error-title">
+            Не удалось сохранить задачу
+          </p>
+
+          <p class="task-form__error-description">
+            {{ error }}
+          </p>
+        </div>
+      </div>
+    }
+
+    <button
+      class="task-form__button task-form__button--primary"
+      type="button"
+      (click)="submit()"
+      [disabled]="!taskTitle().trim() || isSaving() || boardColumns.length === 0"
+      [attr.aria-busy]="isSaving()"
+    >
+      @if (isSaving()) {
+        <span class="task-form__spinner" aria-hidden="true"></span>
+
+        {{ taskFormData.mode === 'create' ? 'Creating...' : 'Saving...' }}
+      } @else {
+        {{ taskFormData.mode === 'create' ? 'Create Task' : 'Save Changes' }}
+      }
+    </button>
+  </fieldset>
+</section>

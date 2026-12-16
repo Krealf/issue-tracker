@@ -1,0 +1,194 @@
+<section class="task-details" aria-labelledby="task-details-title">
+  @if (taskResource.isLoading()) {
+    <div role="status">
+      <h2 class="sr-only" id="task-details-title">
+        Loading task...
+      </h2>
+
+      <div class="task-details__skeleton" aria-hidden="true">
+        <span class="task-details__placeholder task-details__placeholder--title"></span>
+
+        <div class="task-details__skeleton-description">
+          <span class="task-details__placeholder"></span>
+          <span class="task-details__placeholder"></span>
+          <span class="task-details__placeholder task-details__placeholder--short"></span>
+        </div>
+
+        <div class="task-details__skeleton-subtasks">
+          <span class="task-details__placeholder task-details__placeholder--label"></span>
+          <span class="task-details__placeholder task-details__placeholder--control"></span>
+          <span class="task-details__placeholder task-details__placeholder--control"></span>
+          <span class="task-details__placeholder task-details__placeholder--control"></span>
+        </div>
+
+        <div class="task-details__skeleton-status">
+          <span class="task-details__placeholder task-details__placeholder--label"></span>
+          <span class="task-details__placeholder task-details__placeholder--control"></span>
+        </div>
+      </div>
+    </div>
+  } @else if (taskResource.error()) {
+    <div class="task-details__error" role="alert">
+      <div class="task-details__error-icon">
+        <svg
+          width="28"
+          height="28"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 7v6" />
+          <path d="M12 17h.01" />
+        </svg>
+      </div>
+
+      <h2 class="task-details__title" id="task-details-title">
+        Couldn't load task
+      </h2>
+
+      <p class="task-details__description">
+        Something went wrong while loading this task.
+        Please try again.
+      </p>
+    </div>
+
+    <div class="task-details__actions">
+      <button
+        class="task-details__button task-details__button--primary"
+        type="button"
+        (click)="taskResource.reload()"
+      >
+        Try Again
+      </button>
+
+      <button
+        class="task-details__button task-details__button--secondary"
+        type="button"
+        (click)="close()"
+      >
+        Back to Board
+      </button>
+    </div>
+  } @else if (taskResource.hasValue()) {
+    <header class="task-details__header">
+      <h2 class="task-details__title" id="task-details-title">
+        {{ taskResource.value()?.title }}
+      </h2>
+
+      <button
+        class="task-details__menu"
+        type="button"
+        aria-label="Task options"
+        [disabled]="isSaving()"
+        [cdkMenuTriggerFor]="taskMenu"
+        [cdkMenuPosition]="[
+      {
+        originX: 'center',
+        originY: 'bottom',
+        overlayX: 'center',
+        overlayY: 'top',
+        offsetY: 10
+      },
+      {
+        originX: 'end',
+        originY: 'bottom',
+        overlayX: 'end',
+        overlayY: 'top',
+        offsetY: 10
+      }
+    ]"
+      >
+        <svg
+          width="5"
+          height="20"
+          viewBox="0 0 5 20"
+          aria-hidden="true"
+        >
+          <circle cx="2.5" cy="2.5" r="2" fill="currentColor" />
+          <circle cx="2.5" cy="10" r="2" fill="currentColor" />
+          <circle cx="2.5" cy="17.5" r="2" fill="currentColor" />
+        </svg>
+      </button>
+
+      <ng-template #taskMenu>
+        <div class="actions-menu" cdkMenu>
+          <button
+            class="actions-menu__item"
+            type="button"
+            cdkMenuItem
+            (cdkMenuItemTriggered)="requestEdit()"
+          >
+            Edit Task
+          </button>
+
+          <button
+            class="actions-menu__item actions-menu__item--delete"
+            type="button"
+            cdkMenuItem
+            (cdkMenuItemTriggered)="requestDelete()"
+          >
+            Delete Task
+          </button>
+        </div>
+      </ng-template>
+    </header>
+
+    <p class="task-details__description">{{ description() }}</p>
+
+    <fieldset
+      class="task-details__subtasks"
+      [disabled]="isSaving()"
+    >
+      <legend class="task-details__label">
+        Subtasks ({{ completedSubtasksCount() }} of {{ subtasksCount() }})
+
+        <span class="task-details__saving" role="status">
+      @if (isSaving()) {
+        Saving...
+      }
+    </span>
+      </legend>
+
+      <div class="task-details__subtask-list">
+        @for (subtask of subtasks(); track subtask.id) {
+          <label class="task-details__subtask">
+            <input
+              class="task-details__checkbox"
+              type="checkbox"
+              name="details-subtask-{{ subtask.id }}"
+              [checked]="subtask.completed"
+              (click)="toggleSubtask(subtask.id, $event)"
+            />
+
+            <span class="task-details__subtask-title">
+          {{ subtask.title }}
+        </span>
+          </label>
+        } @empty {
+          <p class="task-details__empty">No subtasks.</p>
+        }
+      </div>
+    </fieldset>
+
+    @if (errorMessage(); as error) {
+      <p class="task-details__save-error" role="alert">
+        {{ error }}
+      </p>
+    }
+
+    <div class="task-details__status">
+      <label class="task-details__label" for="task-details-status"> Current Status </label>
+
+      <select class="task-details__select" id="task-details-status" name="details-status" [(ngModel)]="selectedColumn"
+              [disabled]="isSaving()">
+        @for (column of taskDetailsData.board.columns; track column.id) {
+          <option value="{{ column.id }}">{{ column.name }}</option>
+        }
+      </select>
+    </div>
+  }
+</section>

@@ -1,10 +1,13 @@
 import { Component, DestroyRef, inject, input, Signal } from '@angular/core';
-import { ActivatedRoute, Router, ROUTER_OUTLET_DATA } from '@angular/router';
+import { Router, ROUTER_OUTLET_DATA } from '@angular/router';
 import { Dialog } from '@angular/cdk/dialog';
 import { Board, Task } from '../../../types';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { TaskFormDialog } from '../task-form-dialog/task-form-dialog';
 import { TaskService } from '../../services/task.service';
+import { TaskReactiveFormDialog } from '../task-reactive-form-dialog/task-reactive-form-dialog';
+import { TaskSignalFormDialog } from '../task-signal-form-dialog/task-signal-form-dialog';
+import { DEFAULT_DIALOG_CONFIG } from '../../config/dialog.config';
+import { bindDialogLifecycle } from '../../utils/bind-dialog-lifecycle';
 
 @Component({
   imports: [],
@@ -14,11 +17,12 @@ import { TaskService } from '../../services/task.service';
 export class TaskEditPage {
   private dialog = inject(Dialog);
   private router = inject(Router);
-  private route = inject(ActivatedRoute);
   private destroyRef = inject(DestroyRef);
   private taskService = inject(TaskService);
 
+  readonly boardId = input.required<Board['id']>();
   readonly taskId = input.required<Task['id']>();
+  readonly formType = input.required<'reactive' | 'signal'>();
   readonly routerOutletData = inject(ROUTER_OUTLET_DATA) as Signal<{ board: Board }>;
 
   ngOnInit() {
@@ -35,29 +39,23 @@ export class TaskEditPage {
   }
 
   openEditDialog(task: Task) {
-    const dialogRef = this.dialog.open(TaskFormDialog, {
-      panelClass: 'app-dialog-panel',
-      backdropClass: 'app-dialog-backdrop',
-      ariaLabelledBy: 'task-details-title',
-      data: {
-        mode: 'edit',
-        task: task,
-        board: this.routerOutletData().board,
+    const editDialogRef = this.dialog.open(
+      this.formType() === 'reactive' ? TaskReactiveFormDialog : TaskSignalFormDialog,
+      {
+        ...DEFAULT_DIALOG_CONFIG,
+        ariaLabelledBy: 'task-details-title',
+        data: {
+          mode: 'edit',
+          task: task,
+          board: this.routerOutletData().board,
+        },
       },
-    });
+    );
 
-    dialogRef.closed.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
-      this.backToBoard();
-    });
-
-    this.destroyRef.onDestroy(() => {
-      dialogRef.close();
-    });
+    bindDialogLifecycle(editDialogRef, this.destroyRef, () => this.backToBoard);
   }
 
   backToBoard() {
-    this.router.navigate(['../../..'], {
-      relativeTo: this.route,
-    });
+    this.router.navigate(['/boards/', this.boardId()]);
   }
 }

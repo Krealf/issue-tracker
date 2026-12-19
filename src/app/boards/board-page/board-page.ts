@@ -1,4 +1,4 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { BoardService } from '../../services/board.service';
 import { RouterOutlet } from '@angular/router';
 import { rxResource } from '@angular/core/rxjs-interop';
@@ -18,10 +18,11 @@ export class BoardPage {
 
   boardId = input.required<string>();
 
-  boardResource = rxResource({
-    params: () => ({ boardId: this.boardId() }),
-    stream: ({ params }) => this.boardService.getBoardById(params.boardId),
-  });
+  readonly boardsResource = this.boardService.boardsResource;
+
+  currentBoard = computed(() =>
+    this.boardsResource.value()?.find((board) => board.id === this.boardId()),
+  );
 
   tasksResource = rxResource({
     params: () => ({ boardId: this.boardId(), tasksVersion: this.taskService.tasksVersion() }),

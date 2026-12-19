@@ -1,6 +1,8 @@
 import { inject, Service, signal } from '@angular/core';
 import { Board } from '../../types';
 import { HttpClient } from '@angular/common/http';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { tap } from 'rxjs';
 
 @Service()
 export class BoardService {
@@ -8,21 +10,25 @@ export class BoardService {
 
   private readonly url = 'http://localhost:3000/boards';
 
-  private readonly _boardsVersion = signal(0);
-  public readonly boardsVersion = this._boardsVersion.asReadonly();
+  readonly boardsResource = rxResource({
+    stream: () => this.getBoards(),
+  });
 
-  private readonly _activeBoardName = signal<Board['name']>('Platform Launch');
-  public readonly activeBoardName = this._activeBoardName.asReadonly();
-
-  setActiveBoardName(boardName: Board['name']) {
-    this._activeBoardName.set(boardName);
-  }
-
-  getBoardById(boardId: Board['id']) {
-    return this.http.get<Board>(`${this.url}/${boardId}`);
-  }
-
-  getBoards() {
+  private getBoards() {
     return this.http.get<Board[]>(this.url);
+  }
+
+  public createBoard(newBoard: Board) {
+    return this.http.post(`${this.url}`, newBoard).pipe(tap(() => this.boardsResource.reload()));
+  }
+
+  public updateBoard(boardId: Board['id'], updatedFields: Partial<Board>) {
+    return this.http
+      .patch(`${this.url}/${boardId}`, updatedFields)
+      .pipe(tap(() => this.boardsResource.reload()));
+  }
+
+  public deleteBoard(boardId: Board['id']) {
+    return this.http.delete(`${this.url}/${boardId}`).pipe(tap(() => this.boardsResource.reload()));
   }
 }

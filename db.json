@@ -111,8 +111,8 @@
     {
       "id": "launch-5",
       "boardId": "launch",
-      "columnId": "launch-doing",
-      "title": "Design onboafdfdfdfd",
+      "columnId": "launch-done",
+      "title": "ANd what?",
       "description": "Plan a short onboarding flow that explains the main features without overwhelming new users.fdfdfdавававfdfdfd",
       "subtasks": [
         {
@@ -128,6 +128,11 @@
         {
           "id": "launch-5-s3",
           "title": "Review the flow with the team",
+          "completed": false
+        },
+        {
+          "id": "0d114d33-b65b-4852-b5a7-11729ca8bef4",
+          "title": "hahahaha",
           "completed": false
         }
       ]
@@ -173,7 +178,7 @@
     {
       "id": "launch-9",
       "boardId": "launch",
-      "columnId": "launch-done",
+      "columnId": "launch-doing",
       "title": "Competitor analysis",
       "description": "Review similar task management applications and identify their strengths and limitations.",
       "subtasks": [
@@ -185,6 +190,11 @@
         {
           "id": "launch-9-s2",
           "title": "Document the main findings",
+          "completed": false
+        },
+        {
+          "id": "dc01fb6d-30c7-4c8e-a98e-e32427d2309a",
+          "title": "рфрфрф",
           "completed": false
         }
       ]

@@ -270,6 +270,74 @@
       color: var(--color-primary);
     }
   }
+
+  &__subtask {
+    align-items: flex-start;
+  }
+
+  &__subtask-field {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: rem(6);
+
+    min-width: 0;
+  }
+
+  &__remove {
+    transition: color var(--transition-duration),
+    opacity var(--transition-duration);
+
+    cursor: pointer;
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      outline: rem(2) solid var(--color-primary);
+      outline-offset: rem(2);
+      border-radius: var(--control-radius);
+    }
+  }
+
+  &__control {
+    &[aria-invalid='true'] {
+      border-color: var(--color-destructive);
+
+      &:focus-visible {
+        border-color: var(--color-destructive);
+        outline-color: var(--color-destructive);
+      }
+    }
+  }
+
+  &__message {
+    overflow-wrap: anywhere;
+  }
+
+  &__error {
+    > div {
+      min-width: 0;
+    }
+  }
+
+  &__button {
+    &:focus-visible {
+      outline: rem(2) solid var(--color-primary);
+      outline-offset: rem(3);
+    }
+
+    &[aria-busy='true'] {
+      cursor: progress;
+    }
+  }
+
+  &__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: rem(16);
+  }
 }
 
 @keyframes task-form-spin {
@@ -281,5 +349,12 @@
 @media (prefers-reduced-motion: reduce) {
   .task-form__spinner {
     animation: none;
+  }
+}
+
+@include mobile() {
+  .task-form__actions {
+    grid-template-columns: 1fr;
+    gap: rem(12);
   }
 }

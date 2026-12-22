@@ -1,21 +1,238 @@
-<form class="task-form__fields">
-  <div class="task-form__field">
-    <label class="task-form__label" for="task-title">
-      Title
-    </label>
+<section class="task-form" aria-labelledby="task-details-title">
+  <h2 class="task-form__title" id="task-details-title">
+    Edit Task
+  </h2>
 
-    <input
-      class="task-form__control"
-      id="task-title"
-      type="text"
-      placeholder="e.g. Take coffee break"
-    />
-  </div>
+  <form class="task-form__fields" (submit)="$event.preventDefault(); save()" [attr.aria-busy]="taskForm().submitting()"
+        novalidate>
+    <!-- Title -->
+    @let title = taskForm.title();
 
-  <button
-    class="task-form__button task-form__button--primary"
-    type="submit"
-  >
-    Save Changes
-  </button>
-</form>
+    <fieldset
+      class="task-form__fields"
+      [disabled]="taskForm().submitting()"
+    >
+
+      <div class="task-form__field">
+        <label class="task-form__label" for="task-title">
+          Title
+        </label>
+
+        <input
+          class="task-form__control"
+          id="task-title"
+          type="text"
+          placeholder="e.g. Take coffee break"
+          [formField]="taskForm.title"
+          [attr.aria-invalid]="title.touched() && title.invalid()"
+          [attr.aria-describedby]="title.touched() && title.invalid()
+          ? 'task-title-error'
+          : null"
+        />
+
+        @if (title.touched() && title.invalid()) {
+          <p
+            class="task-form__message"
+            id="task-title-error"
+            role="alert"
+          >
+            {{ title.errors()[0]?.message }}
+          </p>
+        }
+      </div>
+
+      <!-- Description -->
+      <div class="task-form__field">
+        <label class="task-form__label" for="task-description">
+          Description
+        </label>
+
+        <textarea
+          class="task-form__control task-form__control--textarea"
+          id="task-description"
+          rows="4"
+          placeholder="e.g. It's always good to take a break. This 15 minute break will recharge the batteries a little."
+          [formField]="taskForm.description"
+        ></textarea>
+      </div>
+
+      <!-- Subtasks -->
+      <fieldset class="task-form__subtasks">
+        <legend class="task-form__label">
+          Subtasks
+        </legend>
+
+        <div
+          class="task-form__subtask-list"
+        >
+          @for (subtask of taskForm.subtasks;
+            track subtask.id().value();
+            let i = $index) {
+            @let subtaskTitle = subtask.title();
+            @let subtaskId = subtask.id().value();
+            @let hasError = subtaskTitle.touched() && subtaskTitle.invalid();
+
+            <div
+              class="task-form__subtask"
+            >
+              <div class="task-form__subtask-field">
+                <label
+                  class="sr-only"
+                  for="task-subtask-{{ subtaskId }}"
+                >
+                  Subtask {{ i + 1 }}
+                </label>
+
+                <input
+                  class="task-form__control"
+                  id="task-subtask-{{ subtaskId }}"
+                  type="text"
+                  placeholder="e.g. Make coffee"
+                  [formField]="subtask.title"
+                  [attr.aria-invalid]="hasError"
+                  [attr.aria-describedby]="hasError
+                  ? 'subtask-error-' + subtaskId
+                  : null"
+                />
+
+                @if (hasError) {
+                  <p
+                    class="task-form__message"
+                    id="subtask-error-{{ subtaskId }}"
+                    role="alert"
+                  >
+                    {{ subtaskTitle.errors()[0]?.message }}
+                  </p>
+                }
+              </div>
+
+              <button
+                class="task-form__remove"
+                type="button"
+                aria-label="Remove subtask {{ i + 1 }}"
+                (click)="removeSubtask(i)"
+                [disabled]="taskForm().submitting()"
+              >
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 15 15"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <g fill="currentColor" fill-rule="evenodd">
+                    <path
+                      d="m12.728 0 2.122 2.122L2.122 14.85 0 12.728z"
+                    />
+                    <path
+                      d="M0 2.122 2.122 0 14.85 12.728l-2.122 2.122z"
+                    />
+                  </g>
+                </svg>
+              </button>
+            </div>
+          }
+        </div>
+
+        <button
+          class="task-form__button task-form__button--secondary"
+          type="button"
+          (click)="addSubtask()"
+          [disabled]="taskForm().submitting() || taskForm.subtasks.length >= taskConfig.maxSubtasks"
+        >
+          + Add New Subtask
+        </button>
+      </fieldset>
+
+      <!-- Status -->
+      @let column = taskForm.columnId();
+
+      <div class="task-form__field">
+        <label class="task-form__label" for="task-status">
+          Status
+        </label>
+
+        <select
+          class="task-form__control task-form__control--select"
+          id="task-status"
+          [formField]="taskForm.columnId"
+          [attr.aria-invalid]="column.touched() && column.invalid()"
+          [attr.aria-describedby]="column.touched() && column.invalid()
+          ? 'task-status-error'
+          : null"
+        >
+          @for (column of taskFormData.board.columns; track column.id) {
+            <option [value]="column.id">
+              {{ column.name }}
+            </option>
+          }
+        </select>
+
+        @if (column.touched() && column.invalid()) {
+          <p
+            class="task-form__message"
+            id="task-status-error"
+            role="alert"
+          >
+            {{ column.errors()[0]?.message }}
+          </p>
+        }
+      </div>
+
+      @if (errorMessage(); as error) {
+        <div class="task-form__error" role="alert">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 7v6" />
+            <path d="M12 17h.01" />
+          </svg>
+
+          <div>
+            <p class="task-form__error-title">
+              Не удалось сохранить задачу
+            </p>
+
+            <p class="task-form__error-description">
+              {{ error }}
+            </p>
+          </div>
+        </div>
+      }
+
+      <!-- Actions -->
+      <div class="task-form__actions">
+        <button
+          class="task-form__button task-form__button--secondary"
+          type="button"
+          (click)="resetForm()"
+          [disabled]="taskForm().submitting()"
+        >
+          Reset
+        </button>
+
+        <button
+          class="task-form__button task-form__button--primary"
+          type="submit"
+          [disabled]="taskForm().submitting()"
+          [attr.aria-busy]="taskForm().submitting()"
+        >
+          @if (taskForm().submitting()) {
+            <span class="task-form__spinner" aria-hidden="true"></span>
+            Saving...
+          } @else {
+            Save Changes
+          }
+        </button>
+      </div>
+    </fieldset>
+  </form>
+</section>

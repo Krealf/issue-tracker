@@ -7,6 +7,7 @@ import { noWhitespaceValidator } from '../../validators/no-white-space.validator
 import { TASK_CONFIG } from '../../config/task-config.token';
 import { TaskService } from '../../services/task.service';
 import { finalize } from 'rxjs';
+import { getHttpErrorMessage } from '../../utils/get-http-error-message';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -15,16 +16,16 @@ import { finalize } from 'rxjs';
   templateUrl: './task-reactive-form-dialog.html',
 })
 export class TaskReactiveFormDialog {
-  readonly taskConfig = inject(TASK_CONFIG);
-  readonly taskService = inject(TaskService);
-  readonly taskFormData = inject<TaskFormData>(DIALOG_DATA);
+  private taskService = inject(TaskService);
   private dialogRef = inject(DialogRef);
+
+  readonly taskConfig = inject(TASK_CONFIG);
+  readonly taskFormData = inject<TaskFormData>(DIALOG_DATA);
 
   isSaving = signal(false);
   errorMessage = signal<string | null>(null);
 
   boardColumns = this.taskFormData.board.columns;
-  boardId = this.taskFormData.board.id;
 
   readonly title = new FormControl('', {
     nonNullable: true,
@@ -107,9 +108,8 @@ export class TaskReactiveFormDialog {
           console.log('Успешное изменение задачи');
           this.dialogRef.close();
         },
-        error: (err) => {
-          this.errorMessage.set(err?.error?.message || 'Ошибка изменения задачи');
-          console.error(err);
+        error: (error) => {
+          this.errorMessage.set(getHttpErrorMessage(error));
         },
       });
   }

@@ -1,0 +1,66 @@
+<div class="index-page">
+  <header class="index-page__header">
+    <h1 class="index-page__title">My Boards</h1>
+  </header>
+
+  <div class="index-page__content">
+    <section class="index-page__welcome">
+      <h2 class="index-page__heading">Welcome back!</h2>
+
+      <p class="index-page__description">
+        Select a board to continue working.
+      </p>
+    </section>
+
+    <nav class="boards" aria-label="Available boards">
+      @for (board of boardsResource.value(); track board.id) {
+        <a class="board-card" href="/boards/launch" [routerLink]="['/boards/', board.id]">
+          <div class="board-card__icon">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <path d="M9 3v18M15 3v18M3 10h6M9 15h6M15 8h6" />
+            </svg>
+          </div>
+
+          <h3 class="board-card__title">
+            {{ board.name }}
+          </h3>
+
+          <div class="board-card__footer">
+          <span class="board-card__columns">
+            {{ board.columns.length }} columns
+          </span>
+
+            <svg
+              class="board-card__arrow"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </div>
+        </a>
+      }
+
+      <a class="board-card board-card--create" routerLink="/boards/new">
+        + Create New Board
+      </a>
+    </nav>
+  </div>
+</div>

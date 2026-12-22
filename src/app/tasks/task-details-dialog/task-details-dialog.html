@@ -116,14 +116,35 @@
 
       <ng-template #taskMenu>
         <div class="actions-menu" cdkMenu>
-          <button
+          <a
             class="actions-menu__item"
-            type="button"
             cdkMenuItem
-            (cdkMenuItemTriggered)="requestEdit()"
+            [routerLink]="[
+              '/boards',
+              taskDetailsData.board.id,
+              'tasks',
+              taskDetailsData.taskId,
+              'edit',
+              'reactive'
+            ]"
           >
-            Edit Task
-          </button>
+            Edit Task (Reactive)
+          </a>
+
+          <a
+            class="actions-menu__item"
+            cdkMenuItem
+            [routerLink]="[
+              '/boards',
+              taskDetailsData.board.id,
+              'tasks',
+              taskDetailsData.taskId,
+              'edit',
+              'signal'
+            ]"
+          >
+            Edit Task (Signal)
+          </a>
 
           <button
             class="actions-menu__item actions-menu__item--delete"

@@ -76,8 +76,8 @@
     color: var(--color-muted);
     background: linear-gradient(
       180deg,
-      rgb(228 235 250 / 75%) 0%,
-      rgb(228 235 250 / 30%) 100%
+      color-mix(in srgb, var(--color-border) 75%, transparent) 0%,
+      color-mix(in srgb, var(--color-border) 30%, transparent) 100%
     );
     border: 0;
     border-radius: var(--radius-card);

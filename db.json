@@ -222,6 +222,11 @@
           "id": "launch-6-5",
           "title": "Check keyboard focus",
           "completed": false
+        },
+        {
+          "id": "0d114d33-b65b-4852-b5a7-11729ca8bef4",
+          "title": "hahahaha",
+          "completed": false
         }
       ]
     },
@@ -298,6 +303,11 @@
         {
           "id": "launch-9-3",
           "title": "Run a smoke test",
+          "completed": false
+        },
+        {
+          "id": "dc01fb6d-30c7-4c8e-a98e-e32427d2309a",
+          "title": "рфрфрф",
           "completed": false
         }
       ]

@@ -4,12 +4,18 @@ import { TaskDetailsPage } from './tasks/task-details-page/task-details-page';
 import { TaskCreatePage } from './tasks/task-create-page/task-create-page';
 import { TaskEditPage } from './tasks/task-edit-page/task-edit-page';
 import { BoardEditPage } from './boards/board-edit-page/board-edit-page';
+import { IndexPage } from './boards/index-page/index-page';
+import { BoardCreatePage } from './boards/board-create-page/board-create-page';
 
 export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
-    redirectTo: 'boards/launch',
+    component: IndexPage,
+  },
+  {
+    path: 'boards/new',
+    component: BoardCreatePage,
   },
   {
     path: 'boards/:boardId',
@@ -24,7 +30,7 @@ export const routes: Routes = [
         component: TaskDetailsPage,
       },
       {
-        path: 'tasks/:taskId/edit',
+        path: 'tasks/:taskId/edit/:formType',
         component: TaskEditPage,
       },
     ],

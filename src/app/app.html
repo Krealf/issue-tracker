@@ -1,7 +1,7 @@
 <div class="app-layout">
   <app-sidebar [(isDarkMode)]="isDarkMode" />
 
-  <main class="app-layout__main" [attr.aria-label]="boardService.activeBoardName()">
+  <main class="app-layout__main">
     <router-outlet></router-outlet>
   </main>
 </div>

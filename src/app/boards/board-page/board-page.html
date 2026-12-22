@@ -1,5 +1,5 @@
 <div class="board-page">
-  @if (boardResource.isLoading()) {
+  @if (boardsResource.isLoading()) {
     <section class="board-loading" aria-busy="true" aria-label="Loading board">
       <div class="board-loading__header" aria-hidden="true">
         <span class="skeleton skeleton--title"></span>
@@ -15,19 +15,12 @@
         }
       </div>
     </section>
-  } @else if (boardResource.error(); as error) {
+  } @else if (boardsResource.error(); as error) {
     <section class="board-message" role="alert">
-      @if ('status' in error && error.status === 404) {
-        <h1>Board not found</h1>
-        <p>This board doesn't exist or was deleted. Pick another one in the sidebar.</p>
-      } @else {
-        <h1>Couldn't load the board</h1>
-        <button type="button" (click)="boardResource.reload()">Try again</button>
-      }
+      <h1>Couldn't load the board</h1>
+      <button type="button" (click)="boardsResource.reload()">Try again</button>
     </section>
-  } @else if (boardResource.hasValue()) {
-    @let board = boardResource.value();
-
+  } @else if (currentBoard(); as board) {
     <app-board-header [boardName]="board.name" />
 
     <div class="board-page__content">
@@ -59,5 +52,10 @@
     </div>
 
     <router-outlet [routerOutletData]="{ board }" />
+  } @else {
+    <section class="board-message" role="alert">
+      <h1>Board not found</h1>
+      <p>This board doesn't exist or was deleted. Pick another one in the sidebar.</p>
+    </section>
   }
 </div>

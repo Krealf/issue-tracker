@@ -1,12 +1,12 @@
 import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { TaskService } from '../../services/task.service';
-import { Board, Subtask } from '../../../types';
+import { Board, Subtask, Task } from '../../../types';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
-import { TaskDetailsResult } from '../task-details-page/task-details-page';
 import { FormsModule } from '@angular/forms';
 import { finalize } from 'rxjs';
+import { RouterLink } from '@angular/router';
 
 export interface TaskDetailsData {
   taskId: string;
@@ -17,11 +17,11 @@ export interface TaskDetailsData {
   selector: 'app-task-details-dialog',
   styleUrl: './task-details-dialog.scss',
   templateUrl: './task-details-dialog.html',
-  imports: [CdkMenu, CdkMenuItem, CdkMenuTrigger, FormsModule],
+  imports: [CdkMenu, CdkMenuItem, CdkMenuTrigger, FormsModule, RouterLink],
 })
 export class TaskDetailsDialog {
   private taskService = inject(TaskService);
-  private dialogRef = inject<DialogRef<TaskDetailsResult>>(DialogRef);
+  private dialogRef = inject<DialogRef<Task['title']>>(DialogRef);
   protected taskDetailsData = inject<TaskDetailsData>(DIALOG_DATA);
 
   taskResource = rxResource({
@@ -91,15 +91,7 @@ export class TaskDetailsDialog {
 
     if (!task) return;
 
-    this.dialogRef.close({ type: 'delete', title: task.title, id: task.id });
-  }
-
-  requestEdit() {
-    const task = this.taskResource.value();
-
-    if (!task) return;
-
-    this.dialogRef.close({ type: 'edit' });
+    this.dialogRef.close(task.title);
   }
 
   close() {

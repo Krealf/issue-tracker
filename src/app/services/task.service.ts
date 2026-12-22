@@ -28,7 +28,7 @@ export class TaskService {
     );
   }
 
-  public deleteTask(taskId: string) {
+  public deleteTask(taskId: Board['id']) {
     return this.http.delete(`${this.url}/${taskId}`).pipe(
       tap(() => {
         this._tasksVersion.update((value) => value + 1);

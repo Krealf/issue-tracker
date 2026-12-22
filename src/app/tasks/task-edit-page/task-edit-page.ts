@@ -52,7 +52,7 @@ export class TaskEditPage {
       },
     );
 
-    bindDialogLifecycle(editDialogRef, this.destroyRef, () => this.backToBoard);
+    bindDialogLifecycle(editDialogRef, this.destroyRef, () => this.backToBoard());
   }
 
   backToBoard() {

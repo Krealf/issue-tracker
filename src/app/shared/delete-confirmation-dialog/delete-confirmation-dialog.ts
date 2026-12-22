@@ -45,7 +45,6 @@ export class DeleteConfirmationDialog {
       )
       .subscribe({
         next: () => {
-          console.log('Успешное удаление задачи');
           this.cancel();
         },
         error: (err) => {

@@ -72,11 +72,9 @@
         class="task-form__subtask-list"
         formArrayName="subtasks"
       >
-        @for (
-          subtask of subtasks.controls;
+        @for (subtask of subtasks.controls;
           track subtask.controls.id.value;
-          let i = $index
-          ) {
+          let i = $index) {
           @let subtaskTitle = subtask.controls.title;
           @let subtaskId = subtask.controls.id.value;
           @let hasError = subtaskTitle.touched && subtaskTitle.invalid;
@@ -191,7 +189,6 @@
       }
     </div>
 
-    <!-- HTTP Error -->
     @if (errorMessage(); as error) {
       <div class="task-form__error" role="alert">
         <svg

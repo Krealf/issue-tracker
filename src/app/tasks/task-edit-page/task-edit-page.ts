@@ -8,6 +8,7 @@ import { TaskReactiveFormDialog } from '../task-reactive-form-dialog/task-reacti
 import { TaskSignalFormDialog } from '../task-signal-form-dialog/task-signal-form-dialog';
 import { DEFAULT_DIALOG_CONFIG } from '../../config/dialog.config';
 import { bindDialogLifecycle } from '../../utils/bind-dialog-lifecycle';
+import { TaskFormData } from '../task-form-dialog/task-form-dialog';
 
 @Component({
   imports: [],
@@ -39,20 +40,21 @@ export class TaskEditPage {
   }
 
   openEditDialog(task: Task) {
-    const editDialogRef = this.dialog.open(
-      this.formType() === 'reactive' ? TaskReactiveFormDialog : TaskSignalFormDialog,
-      {
-        ...DEFAULT_DIALOG_CONFIG,
-        ariaLabelledBy: 'task-details-title',
-        data: {
-          mode: 'edit',
-          task: task,
-          board: this.routerOutletData().board,
-        },
+    const editDialogRef = this.dialog.open<
+      void,
+      TaskFormData,
+      TaskReactiveFormDialog | TaskSignalFormDialog
+    >(this.formType() === 'reactive' ? TaskReactiveFormDialog : TaskSignalFormDialog, {
+      ...DEFAULT_DIALOG_CONFIG,
+      ariaLabelledBy: 'task-details-title',
+      data: {
+        mode: 'edit',
+        task: task,
+        board: this.routerOutletData().board,
       },
-    );
+    });
 
-    bindDialogLifecycle(editDialogRef, this.destroyRef, () => this.backToBoard);
+    bindDialogLifecycle(editDialogRef, this.destroyRef, () => this.backToBoard());
   }
 
   backToBoard() {

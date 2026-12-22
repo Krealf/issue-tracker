@@ -28,7 +28,7 @@ export class TaskCreatePage {
       },
     });
 
-    bindDialogLifecycle(createDialogRef, this.destroyRef, () => this.backToBoard);
+    bindDialogLifecycle(createDialogRef, this.destroyRef, () => this.backToBoard());
   }
 
   backToBoard() {

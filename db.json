@@ -402,9 +402,9 @@
           "completed": true
         },
         {
-          "id": "launch-13-3",
-          "title": "Check every board",
-          "completed": true
+          "id": "4daefbd9-99c0-4387-9aff-817041718c9d",
+          "title": "Testing",
+          "completed": false
         }
       ]
     },
@@ -846,5 +846,6 @@
         }
       ]
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

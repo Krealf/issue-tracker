@@ -55,7 +55,7 @@ export class TaskDetailsPage {
       },
     });
 
-    bindDialogLifecycle(deleteDialogRef, this.destroyRef, () => this.backToBoard);
+    bindDialogLifecycle(deleteDialogRef, this.destroyRef, () => this.backToBoard());
   }
 
   private backToBoard() {

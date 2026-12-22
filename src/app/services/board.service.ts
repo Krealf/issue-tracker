@@ -8,7 +8,7 @@ import { tap } from 'rxjs';
 export class BoardService {
   private readonly http = inject(HttpClient);
 
-  private readonly url = 'http://localhost:3000/boards';
+  private readonly url = '/api/boards';
 
   readonly boardsResource = rxResource({
     stream: () => this.getBoards(),

@@ -6,7 +6,7 @@ import { HttpClient } from '@angular/common/http';
 export class BoardService {
   private readonly http = inject(HttpClient);
 
-  private readonly url = 'http://localhost:3000/boards';
+  private readonly url = '/api/boards';
 
   private readonly _boardsVersion = signal(0);
   public readonly boardsVersion = this._boardsVersion.asReadonly();

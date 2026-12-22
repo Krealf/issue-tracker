@@ -7,7 +7,7 @@ import { tap } from 'rxjs';
 export class TaskService {
   private readonly http = inject(HttpClient);
 
-  private readonly url = 'http://localhost:3000/tasks';
+  private readonly url = '/api/tasks';
 
   private readonly _tasksVersion = signal(0);
   public readonly tasksVersion = this._tasksVersion.asReadonly();
